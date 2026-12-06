@@ -55,7 +55,7 @@ Hors périmètre (décidé) : retour après la soirée, « Notre histoire », pr
 | Partage de tipi | | |
 | Covoiturage | | Besoin d'une place, ou places à proposer, + ville de départ. |
 | Chanson | | |
-| Autre chose à nous dire ? | | Remplace « petit mot ». Exemple dans le champ : « Un besoin, une question, un petit mot ? ». |
+| Autre chose à nous dire ? | | Remplace « petit mot ». Exemple dans le champ : « Un besoin, une question, un petit mot ». |
 | ~~Email~~, ~~Talent~~, ~~Nuits~~ | | Retirés. |
 
 ## 3. Features
