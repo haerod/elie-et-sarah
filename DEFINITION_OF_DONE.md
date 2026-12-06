@@ -48,7 +48,7 @@ Hors périmètre (décidé) : retour après la soirée, « Notre histoire », pr
 | Téléphone | ✅ | Remplace l'email. Un seul numéro, celui de la personne qui remplit. |
 | Présence | ✅ | **Par personne** (un accompagnant peut venir sans l'autre). |
 | Accompagnants | | Proposé à tout le monde. Âge des enfants **à la date du mariage**. |
-| Garde d'enfants | | Seulement s'il y a des enfants. On demande qui serait intéressé ; si assez de demandes, une garde sera mise en place avec une participation. Remplace la nounou à 20 € annoncée aujourd'hui. |
+| Garde d'enfants | | Seulement s'il y a des enfants. On demande qui serait intéressé ; si assez de demandes, une garde sera mise en place (une participation sera peut-être demandée). Remplace la nounou à 20 € annoncée aujourd'hui. |
 | Régime alimentaire | | **Par personne** (une réponse pour chaque accompagnant). |
 | Brunch | | **Par personne**. |
 | Place en tipi | | Par groupe. Sans choix de nuit (le vendredi se voit à part). S'il y a plus d'une personne, on demande le nombre de places voulues. |
