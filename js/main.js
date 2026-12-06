@@ -121,11 +121,7 @@ function initRsvp() {
   };
   form.querySelector(".add-guest").addEventListener("click", () => addGuestRow().querySelector("input").focus());
 
-  const resetGuests = () => {
-    guestList.replaceChildren();
-    addGuestRow();
-  };
-  resetGuests();
+  const resetGuests = () => guestList.replaceChildren();
 
   const setStatus = (key, kind) => {
     status.textContent = t(key);
