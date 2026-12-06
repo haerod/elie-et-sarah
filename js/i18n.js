@@ -123,8 +123,6 @@ window.TRANSLATIONS = {
     "faq.a5": "Oui : votre serviette et vos affaires de toilette. Les lits seront déjà faits, avec une couverture si les températures descendent. Si vous êtes frileux·se, prévoyez un pyjama chaud et une bouillotte.<br><br>Attention : pas d'électricité dans les tipis, pour des raisons de sécurité, mais des prises sont à disposition à proximité.",
     "faq.q6": "Puis-je venir avec ma tente ou mon camion aménagé ?",
     "faq.a6": "Oui ! La tente est possible si les tipis sont complets, et le camion aménagé sans souci. Vous pourrez utiliser les douches prévues pour les tipis.",
-    "faq.q7": "Puis-je m'habiller en blanc ?",
-    "faq.a7": "Oui, vous pouvez porter du blanc, mais associez-y alors une autre couleur !",
 
     "contact.title": "Contact",
     "contact.intro": "Une question ? Écrivez-nous ou appelez-nous.",
@@ -250,8 +248,6 @@ window.TRANSLATIONS = {
     "faq.a5": "Yes: your towel and toiletries. Beds will be made up, with a blanket in case it gets cold. If you feel the cold, bring warm pyjamas and a hot-water bottle.<br><br>Please note: there is no electricity in the tipis, for safety reasons, but there are sockets available nearby.",
     "faq.q6": "Can I bring my own tent or campervan?",
     "faq.a6": "Yes! A tent is fine if the tipis are full, and a campervan is no problem at all. You can use the showers provided for the tipis.",
-    "faq.q7": "Can I wear white?",
-    "faq.a7": "Yes, you can wear white, but please pair it with another colour!",
 
     "contact.title": "Contact",
     "contact.intro": "Any questions? Write to us or give us a call.",
