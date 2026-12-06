@@ -27,7 +27,7 @@ const COL = {
 
 // New columns, under a merged "RSVP" header block.
 const RSVP_HEADERS = [
-  "Date RSVP", "Répondu par", "Téléphone", "Âge", "Brunch", "Tipi", "Places tipi", "Partage tipi",
+  "Date RSVP", "Répondu par", "Téléphone", "Âge", "Brunch", "Tipi", "Places tipi",
   "Covoiturage", "Places covoit.", "Ville covoit.", "Garde d'enfants", "Chanson", "Message",
 ];
 
@@ -131,7 +131,6 @@ function writeAnswer(sheet, cols, row, person, group, date) {
     "Brunch": label(YES_NO, person.brunch),
     "Tipi": label(LODGING, group.lodging),
     "Places tipi": group.lodging === "tipi" ? number(group.places) : "",
-    "Partage tipi": label(YES_NO, group.tipiShare),
     "Covoiturage": label(CARPOOL, group.carpool),
     "Places covoit.": number(group.carpoolSeats),
     "Ville covoit.": text(group.carpoolCity),
