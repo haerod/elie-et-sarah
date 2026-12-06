@@ -25,15 +25,23 @@ Puis ouvrir http://localhost:8000.
 
 ## Brancher le RSVP (Google Sheets)
 
-1. Créer un Google Sheet vide (ex. « Mariage RSVP »).
-2. Menu **Extensions > Apps Script**, remplacer le contenu par `apps-script/Code.gs`, enregistrer.
-3. **Déployer > Nouveau déploiement**, type **Application Web** :
+Les réponses remplissent les lignes de l'onglet « Liste des invités » du Google Sheet « Planification du mariage ». Le script retrouve chaque personne par son nom (sans tenir compte des accents, des majuscules, de l'ordre prénom/nom ni des petites fautes). S'il n'est pas sûr, la personne va dans l'onglet « À trier ». Toutes les réponses brutes sont gardées dans « Historique ».
+
+1. Ouvrir le Sheet, menu **Extensions > Apps Script**.
+2. Remplacer tout le contenu de `Code.gs` par `apps-script/Code.gs`, enregistrer.
+3. Choisir la fonction `setup` dans la liste en haut, cliquer **Exécuter**, puis autoriser l'accès (compte Google > Paramètres avancés > Accéder au projet). `setup` ajoute les colonnes du bloc « RSVP » après « Remarques », les onglets « Historique » et « À trier », et le déclencheur qui gère la case « Valider ». On peut la relancer sans risque.
+4. **Déployer > Nouveau déploiement**, type **Application Web** :
    - Exécuter en tant que : **Moi**
    - Qui a accès : **Tout le monde**
-4. Autoriser l'accès quand Google le demande, copier l'URL qui finit par `/exec`.
-5. La coller dans `js/main.js` : `const RSVP_ENDPOINT = "https://script.google.com/macros/s/.../exec";`
+5. Copier l'URL qui finit par `/exec` et la coller dans `js/main.js` : `const RSVP_ENDPOINT = "https://script.google.com/macros/s/.../exec";`
 
-L'onglet `RSVP` et ses en-têtes sont créés au premier envoi. Après une modification de `Code.gs`, il faut **Gérer les déploiements > Modifier > Nouvelle version**, sinon l'ancienne version reste en ligne.
+Après une modification de `Code.gs`, il faut **Déployer > Gérer les déploiements > Modifier (crayon) > Version : Nouvelle version > Déployer**, sinon l'ancienne version reste en ligne. L'URL ne change pas.
+
+Ce que le script écrit sur la ligne d'un invité : K « Réponse » = Oui, N « Sera présent(e) » = Oui / Non / Incertain, O « Régime spécial », et les colonnes du bloc « RSVP ». Il ne touche à aucune autre colonne. Une nouvelle réponse remplace la précédente.
+
+### Onglet « À trier »
+
+Une ligne par personne que le script n'a pas su rattacher (nom ambigu, faute trop importante, accompagnant absent de la liste). Choisir l'invité dans la colonne « Invité » (les noms les plus proches sont en haut de la liste), puis cocher « Valider » : la ligne de l'invité est remplie et la colonne « Statut » le confirme. Fonctionne aussi depuis l'application Google Sheets sur téléphone.
 
 ## Mettre en ligne (GitHub Pages)
 
