@@ -52,11 +52,10 @@ Hors périmètre (décidé) : retour après la soirée, « Notre histoire », pr
 | Régime alimentaire | | **Par personne** (une réponse pour chaque accompagnant). |
 | Brunch | | **Par personne**. |
 | Place en tipi | | Par groupe. Sans choix de nuit (le vendredi se voit à part). S'il y a plus d'une personne, on demande le nombre de places voulues. |
-| Partage de tipi | | |
 | Covoiturage | | Besoin d'une place, ou places à proposer, + ville de départ. |
 | Chanson | | |
 | Autre chose à nous dire ? | | Remplace « petit mot ». Exemple dans le champ : « Un besoin, une question, un petit mot ». |
-| ~~Email~~, ~~Talent~~, ~~Nuits~~ | | Retirés. |
+| ~~Email~~, ~~Talent~~, ~~Nuits~~, ~~Partage de tipi~~ | | Retirés (pas de choix laissé pour le partage des tipis). |
 
 ## 3. Features
 
@@ -81,6 +80,6 @@ Correspondance avec le RSVP (validée) :
 | Nom | B Prénom + C Nom (pour retrouver la ligne, jamais réécrits) |
 | Présence | N Sera présent(e) (Oui/Non), et K Réponse mise à « Oui » (a répondu) |
 | Régime alimentaire | O Régime spécial |
-| Téléphone, âge (enfants), brunch, place en tipi (+ nombre), partage de tipi, covoiturage, garde d'enfants, chanson, message (« Autre chose à nous dire ? ») | Nouvelles colonnes, insérées entre P Remarques et Q Remerciements envoyés ?, sous un nouveau bloc d'en-tête « RSVP » |
+| Téléphone, âge (enfants), brunch, place en tipi (+ nombre), covoiturage, garde d'enfants, chanson, message (« Autre chose à nous dire ? ») | Nouvelles colonnes, insérées entre P Remarques et Q Remerciements envoyés ?, sous un nouveau bloc d'en-tête « RSVP » |
 
 Jamais touchées par le script : L Enfants et M Nb d'invités (gérées à la main), P Remarques (notes des mariés), et toutes les autres colonnes existantes.

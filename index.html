@@ -261,17 +261,11 @@
           <label><input type="radio" name="lodging" value="autre"> <span data-i18n="rsvp.lodging.other"></span></label>
         </fieldset>
 
-        <div class="sub" data-show-if="lodging=tipi" hidden>
-          <label class="if-several" hidden>
-            <span data-i18n="rsvp.places"></span>
-            <input type="number" name="places" min="1" step="1" inputmode="numeric">
-          </label>
-          <fieldset class="choice">
-            <legend data-i18n="rsvp.tipiShare"></legend>
-            <label><input type="radio" name="tipiShare" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
-            <label><input type="radio" name="tipiShare" value="non"> <span data-i18n="rsvp.no.short"></span></label>
-          </fieldset>
-        </div>
+        <!-- shown only for a tipi request with more than one person attending -->
+        <label class="sub if-several" hidden>
+          <span data-i18n="rsvp.places"></span>
+          <input type="number" name="places" min="1" step="1" inputmode="numeric">
+        </label>
 
         <fieldset class="choice">
           <legend data-i18n="rsvp.carpool"></legend>
