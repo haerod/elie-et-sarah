@@ -67,7 +67,7 @@ window.TRANSLATIONS = {
 
     "rsvp.title": "Votre réponse",
     "rsvp.intro": "Merci de répondre avant le 28.02.2027. Un formulaire par foyer suffit.",
-    "rsvp.name": "Nom et prénom *",
+    "rsvp.name": "Prénom et nom *",
     "rsvp.phone": "Téléphone *",
     "rsvp.attending": "Serez-vous des nôtres ? *",
     "rsvp.yes": "Je viens !",
@@ -75,7 +75,7 @@ window.TRANSLATIONS = {
     "rsvp.yes.short": "Oui",
     "rsvp.no.short": "Non",
     "rsvp.guests": "Les personnes qui vous accompagnent",
-    "rsvp.guests.hint": "Nom et prénom de chaque personne, enfants compris (avec leur âge). Rien à ajouter si vous venez seul·e.",
+    "rsvp.guests.hint": "Prénom et nom de chaque personne, enfants compris (avec leur âge). Rien à ajouter si vous venez seul·e.",
     "rsvp.guests.ph": "Prénom Nom (6 ans)",
     "rsvp.guests.add": "+ Ajouter une personne",
     "rsvp.guests.remove": "Retirer cette personne",
