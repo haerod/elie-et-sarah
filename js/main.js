@@ -103,11 +103,13 @@ function initRsvp() {
   const guestList = form.querySelector(".guest-list");
   const guestTemplate = document.getElementById("guest-row");
 
-  // Elements with data-show-if="field=value" are shown only when that field has that value.
+  // Elements with data-show-if="field=value" are shown only when that field has that value;
+  // with data-show-if="field", as soon as that field has any value.
   const updateVisibility = () => {
     form.querySelectorAll("[data-show-if]").forEach(el => {
       const [name, value] = el.dataset.showIf.split("=");
-      el.hidden = form.elements[name].value !== value;
+      const current = form.elements[name].value;
+      el.hidden = value === undefined ? !current : current !== value;
     });
   };
   form.addEventListener("change", updateVisibility);
