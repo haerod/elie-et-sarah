@@ -21,7 +21,7 @@ Un point est « done » quand ses critères sont remplis **en FR et en EN, sur m
 
 | Rubrique | État | Critères / remarques |
 |---|---|---|
-| **RSVP** | 🟡 | Voir le détail ci-dessous. |
+| **RSVP** | ✅ | Voir le détail ci-dessous. Formulaire fait (présence, régime et brunch par personne, âge des enfants dans son propre champ). Le branchement au Sheet est suivi dans « Réponses RSVP dans un tableur ». |
 | **Dress code** | ✅ | Chic, couleurs d'automne + palette. Ajouter : on est en campagne, il y a de la terre et possiblement de la boue selon la météo, on conseille des chaussures adaptées (ou des protections). |
 | **Se loger** | ✅ | Tipis + adresses aux alentours. Adresses et liens vérifiés par Elie. |
 | **Tipis** | ✅ | 10 tipis de 4 places (40 places), ceux du domaine. Photos fournies : `assets/tipis/tipi-interieur.jpg` et `assets/tipis/tipis-exterieur.jpg`. Prix affiché (30 €/personne/nuit) avec la mention de ne pas payer maintenant : le RSVP sert seulement à savoir qui veut une place, les mariés organisent ensuite la répartition et tiendront les invités au courant. Pas d'horaire de départ à préciser. Si les tipis sont complets, les tentes sont autorisées. |
