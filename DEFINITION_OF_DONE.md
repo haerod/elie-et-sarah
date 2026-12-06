@@ -14,7 +14,7 @@ Un point est « done » quand ses critères sont remplis **en FR et en EN, sur m
 | Mariage de Sarah et Elie | ✅ | Prénoms en grand dans la couronne aquarelle, ordre « Sarah & Elie » (comme aujourd'hui). |
 | Date | ✅ | « Samedi 16 octobre 2027 » + compte à rebours. Pas d'heure sous la date. |
 | Lieu | ✅ | « Domaine de la Grande Canague · Montady ». |
-| Thème automne | 🟡 | Visible (aquarelle, palette) **et écrit** : « Mariage d'automne » au-dessus des prénoms. |
+| Thème automne | ✅ | Visible (aquarelle, palette) **et écrit** : « Mariage d'automne » au-dessus des prénoms. |
 | Accès au RSVP | ✅ | Bouton RSVP visible dès l'arrivée sur le site, sans scroller. |
 
 ## 2. Les autres infos (dans le désordre)
@@ -22,17 +22,17 @@ Un point est « done » quand ses critères sont remplis **en FR et en EN, sur m
 | Rubrique | État | Critères / remarques |
 |---|---|---|
 | **RSVP** | 🟡 | Voir le détail ci-dessous. |
-| **Dress code** | 🟡 | Chic, couleurs d'automne + palette. Ajouter : on est en campagne, il y a de la terre et possiblement de la boue selon la météo, on conseille des chaussures adaptées (ou des protections). |
+| **Dress code** | ✅ | Chic, couleurs d'automne + palette. Ajouter : on est en campagne, il y a de la terre et possiblement de la boue selon la météo, on conseille des chaussures adaptées (ou des protections). |
 | **Se loger** | 🟡 | Tipis + adresses aux alentours. Vérifier chaque adresse et lien. |
-| **Tipis** | 🟡 | 10 tipis de 4 places (40 places), ceux du domaine. Photos fournies : `assets/tipis/tipi-interieur.jpg` et `assets/tipis/tipis-exterieur.jpg`. Prix affiché (30 €/personne/nuit) avec la mention de ne pas payer maintenant : le RSVP sert seulement à savoir qui veut une place, les mariés organisent ensuite la répartition et tiendront les invités au courant. Pas d'horaire de départ à préciser. Si les tipis sont complets, les tentes sont autorisées. |
-| **Liste de mariage** | 🟡 | Pas de liste de mariage. RIB affiché sur le site pour aider à financer la lune de miel. Boîte à enveloppes sur place. À ajouter au menu. IBAN et titulaire publiés sur le site (accepté). IBAN et titulaire fournis par Elie dans la conversation (pas recopiés ici). Texte validé : « Nous n'avons pas fait de liste de mariage. Si vous le souhaitez, vous pouvez nous aider à financer notre lune de miel (par virement, ou en glissant une enveloppe dans la boîte le jour du mariage). Merci du fond du cœur ! » EN (titre « Wedding gifts ») : « We don't have a wedding registry. If you wish, you can help us fund our honeymoon (by bank transfer, or by slipping an envelope into the box on the day). Thank you from the bottom of our hearts! » |
-| **Programme** | 🟡 | Samedi 14h, cérémonie laïque sur place, puis la fête. Brunch dimanche (offert, sans le préciser). La cérémonie civile à la mairie n'est pas mentionnée. Rien de prévu le vendredi soir sur le site. |
+| **Tipis** | ✅ | 10 tipis de 4 places (40 places), ceux du domaine. Photos fournies : `assets/tipis/tipi-interieur.jpg` et `assets/tipis/tipis-exterieur.jpg`. Prix affiché (30 €/personne/nuit) avec la mention de ne pas payer maintenant : le RSVP sert seulement à savoir qui veut une place, les mariés organisent ensuite la répartition et tiendront les invités au courant. Pas d'horaire de départ à préciser. Si les tipis sont complets, les tentes sont autorisées. |
+| **Liste de mariage** | ✅ | Pas de liste de mariage. RIB affiché sur le site pour aider à financer la lune de miel. Boîte à enveloppes sur place. À ajouter au menu. IBAN et titulaire publiés sur le site (accepté). IBAN et titulaire fournis par Elie dans la conversation (pas recopiés ici). Texte validé : « Nous n'avons pas fait de liste de mariage. Si vous le souhaitez, vous pouvez nous aider à financer notre lune de miel (par virement, ou en glissant une enveloppe dans la boîte le jour du mariage). Merci du fond du cœur ! » EN (titre « Wedding gifts ») : « We don't have a wedding registry. If you wish, you can help us fund our honeymoon (by bank transfer, or by slipping an envelope into the box on the day). Thank you from the bottom of our hearts! » |
+| **Programme** | ✅ | Samedi 14h, cérémonie laïque sur place, puis la fête. Brunch dimanche (offert, sans le préciser). La cérémonie civile à la mairie n'est pas mentionnée. Rien de prévu le vendredi soir sur le site. |
 | **Parking** | ✅ | Sur le lieu, sans condition particulière. Une ligne dans « Lieu » suffit. |
-| **Accès PMR** | ❌ | Préciser que le lieu a un accès PMR. |
-| **Partage des photos** | ❌ | Lien cliquable sur le site vers un dossier Drive où les invités déposent leurs photos, + QR code à imprimer pour les tables le jour J. Dossier Drive : https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy (vérifier qu'il accepte les dépôts de tous ceux qui ont le lien). |
-| **Ajouter à l'agenda** | ❌ | Bouton « Ajouter à mon agenda » : du samedi 16.10.2027 14h au dimanche 17.10.2027 vers 15h. |
-| **FAQ** | 🟡 | Mettre à jour : tentes autorisées si les tipis sont complets ; garde d'enfants (voir RSVP) ; plus de paiement des tipis à ce stade ; nouvelle date limite. |
-| **Contact** | 🟡 | Email des mariés + numéros d'Elie et de Sarah (fournis dans la conversation, pas recopiés ici). Les témoins seront ajoutés plus tard par Elie, le moment venu : retirer les numéros fictifs d'ici là. |
+| **Accès PMR** | ✅ | Préciser que le lieu a un accès PMR. |
+| **Partage des photos** | 🟡 | Lien cliquable sur le site vers un dossier Drive où les invités déposent leurs photos, + QR code à imprimer pour les tables le jour J. Dossier Drive : https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy (vérifier qu'il accepte les dépôts de tous ceux qui ont le lien). Lien et QR code (`assets/qr-photos.svg`) en place sur le site. **Reste à faire** : le dossier est aujourd'hui en lecture seule pour « tous ceux qui ont le lien », il faut passer ce partage en « Éditeur » pour que les invités puissent déposer. |
+| **Ajouter à l'agenda** | ✅ | Bouton « Ajouter à mon agenda » : du samedi 16.10.2027 14h au dimanche 17.10.2027 vers 15h. |
+| **FAQ** | ✅ | Mettre à jour : tentes autorisées si les tipis sont complets ; garde d'enfants (voir RSVP) ; plus de paiement des tipis à ce stade ; nouvelle date limite. |
+| **Contact** | ✅ | Email des mariés + numéros d'Elie et de Sarah (fournis dans la conversation, pas recopiés ici). Les témoins seront ajoutés plus tard par Elie, le moment venu : retirer les numéros fictifs d'ici là. |
 
 Hors périmètre (décidé) : retour après la soirée, « Notre histoire », présentation des témoins, système de date limite, email de confirmation, nuit du vendredi.
 
