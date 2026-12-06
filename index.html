@@ -185,7 +185,7 @@
 
       <label>
         <span data-i18n="rsvp.phone"></span>
-        <input type="tel" name="phone" autocomplete="tel" placeholder="+336 35 58 29 70">
+        <input type="tel" name="phone" required autocomplete="tel" data-i18n-placeholder="rsvp.phone.ph">
       </label>
 
       <fieldset class="choice">
@@ -195,29 +195,64 @@
         <label><input type="radio" name="attending" value="incertain"> <span data-i18n="rsvp.maybe"></span></label>
       </fieldset>
 
+      <!-- respondent's own diet and brunch -->
       <div class="if-attending" data-show-if="attending=oui" hidden>
-        <fieldset class="guests">
-          <legend data-i18n="rsvp.guests"></legend>
-          <p class="hint" data-i18n="rsvp.guests.hint"></p>
-          <div class="guest-list"></div>
-          <button type="button" class="btn btn-small btn-ghost add-guest" data-i18n="rsvp.guests.add"></button>
-        </fieldset>
-        <template id="guest-row">
-          <div class="guest-row">
-            <input type="text" name="guests" data-i18n-placeholder="rsvp.guests.ph" data-i18n-aria="rsvp.guests.ph">
-            <button type="button" class="remove-guest" data-i18n-aria="rsvp.guests.remove">&times;</button>
-          </div>
-        </template>
-
         <label>
           <span data-i18n="rsvp.diet"></span>
-          <textarea name="diet" rows="2" data-i18n-placeholder="rsvp.diet.ph"></textarea>
+          <input type="text" name="diet" data-i18n-placeholder="rsvp.diet.ph">
         </label>
 
         <fieldset class="choice">
           <legend data-i18n="rsvp.brunch"></legend>
           <label><input type="radio" name="brunch" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
           <label><input type="radio" name="brunch" value="non"> <span data-i18n="rsvp.no.short"></span></label>
+        </fieldset>
+      </div>
+
+      <fieldset class="guests" data-show-if="attending" hidden>
+        <legend data-i18n="rsvp.guests"></legend>
+        <p class="hint" data-i18n="rsvp.guests.hint"></p>
+        <div class="guest-list"></div>
+        <button type="button" class="btn btn-small btn-ghost add-guest" data-i18n="rsvp.guests.add"></button>
+      </fieldset>
+      <!-- radio names get a unique suffix per row (see addGuestRow) -->
+      <template id="guest-row">
+        <div class="guest-row">
+          <div class="guest-head">
+            <input type="text" class="g-name" data-i18n-placeholder="rsvp.guests.ph" data-i18n-aria="rsvp.guests.ph">
+            <button type="button" class="remove-guest" data-i18n-aria="rsvp.guests.remove">&times;</button>
+          </div>
+          <label class="guest-age">
+            <span data-i18n="rsvp.guests.age"></span>
+            <input type="number" class="g-age" min="0" max="17" step="1" inputmode="numeric">
+          </label>
+          <fieldset class="choice">
+            <legend data-i18n="rsvp.guests.attending"></legend>
+            <label><input type="radio" class="g-attending" data-name="attending" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
+            <label><input type="radio" class="g-attending" data-name="attending" value="non"> <span data-i18n="rsvp.no.short"></span></label>
+            <label><input type="radio" class="g-attending" data-name="attending" value="incertain"> <span data-i18n="rsvp.maybe.short"></span></label>
+          </fieldset>
+          <div class="g-if-attending" hidden>
+            <label>
+              <span data-i18n="rsvp.guests.diet"></span>
+              <input type="text" class="g-diet" data-i18n-placeholder="rsvp.diet.ph">
+            </label>
+            <fieldset class="choice">
+              <legend data-i18n="rsvp.guests.brunch"></legend>
+              <label><input type="radio" class="g-brunch" data-name="brunch" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
+              <label><input type="radio" class="g-brunch" data-name="brunch" value="non"> <span data-i18n="rsvp.no.short"></span></label>
+            </fieldset>
+          </div>
+        </div>
+      </template>
+
+      <!-- group questions, shown as soon as one person attends -->
+      <div class="if-attending if-group" hidden>
+        <fieldset class="choice if-children" hidden>
+          <legend data-i18n="rsvp.childcare"></legend>
+          <p class="hint" data-i18n="rsvp.childcare.hint"></p>
+          <label><input type="radio" name="childcare" value="oui"> <span data-i18n="rsvp.childcare.yes"></span></label>
+          <label><input type="radio" name="childcare" value="non"> <span data-i18n="rsvp.childcare.no"></span></label>
         </fieldset>
 
         <fieldset class="choice">
@@ -226,10 +261,33 @@
           <label><input type="radio" name="lodging" value="autre"> <span data-i18n="rsvp.lodging.other"></span></label>
         </fieldset>
 
-        <div class="if-tipi" data-show-if="lodging=tipi" hidden>
-          <label>
+        <div class="sub" data-show-if="lodging=tipi" hidden>
+          <label class="if-several" hidden>
             <span data-i18n="rsvp.places"></span>
             <input type="number" name="places" min="1" step="1" inputmode="numeric">
+          </label>
+          <fieldset class="choice">
+            <legend data-i18n="rsvp.tipiShare"></legend>
+            <label><input type="radio" name="tipiShare" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
+            <label><input type="radio" name="tipiShare" value="non"> <span data-i18n="rsvp.no.short"></span></label>
+          </fieldset>
+        </div>
+
+        <fieldset class="choice">
+          <legend data-i18n="rsvp.carpool"></legend>
+          <label><input type="radio" name="carpool" value="besoin"> <span data-i18n="rsvp.carpool.need"></span></label>
+          <label><input type="radio" name="carpool" value="propose"> <span data-i18n="rsvp.carpool.offer"></span></label>
+          <label><input type="radio" name="carpool" value="non"> <span data-i18n="rsvp.carpool.none"></span></label>
+        </fieldset>
+
+        <div class="sub" data-show-if="carpool=besoin|propose" hidden>
+          <label data-show-if="carpool=propose" hidden>
+            <span data-i18n="rsvp.carpool.seats"></span>
+            <input type="number" name="carpoolSeats" min="1" step="1" inputmode="numeric">
+          </label>
+          <label>
+            <span data-i18n="rsvp.carpool.city"></span>
+            <input type="text" name="carpoolCity" autocomplete="address-level2">
           </label>
         </div>
 
@@ -241,7 +299,7 @@
 
       <label data-show-if="attending" hidden>
         <span data-i18n="rsvp.message"></span>
-        <textarea name="message" rows="3"></textarea>
+        <textarea name="message" rows="3" data-i18n-placeholder="rsvp.message.ph"></textarea>
       </label>
 
       <button class="btn" type="submit" data-i18n="rsvp.submit"></button>

@@ -80,21 +80,62 @@ function updateCountdown() {
 
 // ---------- RSVP ----------
 
-// Collects the visible, filled fields. Repeated names (guests) are joined.
-function collectRsvp(form) {
-  const data = { lang: currentLang };
-  for (const el of form.elements) {
-    if (!el.name || el.closest("[hidden]")) continue;
-    if ((el.type === "radio" || el.type === "checkbox") && !el.checked) continue;
-    const value = el.value.trim();
-    if (!value) continue;
-    data[el.name] = data[el.name] ? `${data[el.name]}, ${value}` : value;
-  }
-  if (data.attending === "oui") {
-    data.count = 1 + [...form.querySelectorAll("input[name=guests]")].filter(el => el.value.trim()).length;
-  }
-  return data;
+// Value of the first visible field matching selector in root (checked one for radios), or "".
+function fieldValue(root, selector) {
+  const el = [...root.querySelectorAll(selector)]
+    .find(el => !el.closest("[hidden]") && (el.type !== "radio" || el.checked));
+  return el ? el.value.trim() : "";
 }
+
+// Builds the payload sent to the Apps Script. Hidden or empty fields are "".
+// {
+//   lang: "fr" | "en", website (honeypot, empty for humans),
+//   name, phone,                      // respondent
+//   people: [                         // respondent first, then each named companion
+//     { name, age, attending: "oui" | "non" | "incertain", diet, brunch: "oui" | "non" | "" }
+//   ],                                // age: only for children (respondent: "")
+//   childcare: "oui" | "non" | "",    // asked only when an attending companion has an age
+//   lodging: "tipi" | "autre" | "",
+//   places,                           // tipi places, "1" when only one person attends
+//   tipiShare: "oui" | "non" | "",
+//   carpool: "besoin" | "propose" | "non" | "", carpoolSeats, carpoolCity,
+//   song, message
+// }
+function collectRsvp(form) {
+  const value = name => fieldValue(form, `[name=${name}]`);
+  const people = [{ name: value("name"), age: "", attending: value("attending"), diet: value("diet"), brunch: value("brunch") }];
+  form.querySelectorAll(".guest-row").forEach(row => {
+    const name = fieldValue(row, ".g-name");
+    if (!name || row.closest("[hidden]")) return;
+    people.push({
+      name,
+      age: fieldValue(row, ".g-age"),
+      attending: fieldValue(row, ".g-attending"),
+      diet: fieldValue(row, ".g-diet"),
+      brunch: fieldValue(row, ".g-brunch"),
+    });
+  });
+  const lodging = value("lodging");
+  const severalAttending = people.filter(p => p.attending === "oui").length > 1;
+  return {
+    lang: currentLang,
+    website: value("website"),
+    name: value("name"),
+    phone: value("phone"),
+    people,
+    childcare: value("childcare"),
+    lodging,
+    places: lodging === "tipi" && !severalAttending ? "1" : value("places"),
+    tipiShare: value("tipiShare"),
+    carpool: value("carpool"),
+    carpoolSeats: value("carpoolSeats"),
+    carpoolCity: value("carpoolCity"),
+    song: value("song"),
+    message: value("message"),
+  };
+}
+
+const isIntBetween = (value, min, max) => /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max;
 
 function initRsvp() {
   const form = document.getElementById("rsvp-form");
@@ -102,22 +143,39 @@ function initRsvp() {
   const submit = form.querySelector("button[type=submit]");
   const guestList = form.querySelector(".guest-list");
   const guestTemplate = document.getElementById("guest-row");
+  let guestCount = 0;
 
-  // Elements with data-show-if="field=value" are shown only when that field has that value;
+  // Elements with data-show-if="field=a|b" are shown only when that field has one of those values;
   // with data-show-if="field", as soon as that field has any value.
+  // The group questions depend on who attends, so they are handled from the collected people.
   const updateVisibility = () => {
     form.querySelectorAll("[data-show-if]").forEach(el => {
-      const [name, value] = el.dataset.showIf.split("=");
+      const [name, values] = el.dataset.showIf.split("=");
       const current = form.elements[name].value;
-      el.hidden = value === undefined ? !current : current !== value;
+      el.hidden = values === undefined ? !current : !values.split("|").includes(current);
     });
+    guestList.querySelectorAll(".guest-row").forEach(row => {
+      row.querySelector(".g-if-attending").hidden = fieldValue(row, ".g-attending") !== "oui";
+    });
+    const attending = collectRsvp(form).people.filter(p => p.attending === "oui");
+    form.querySelector(".if-group").hidden = attending.length === 0;
+    form.querySelector(".if-children").hidden = !attending.some(p => p.age);
+    form.querySelector(".if-several").hidden = attending.length < 2;
+    form.elements.places.max = attending.length;
   };
   form.addEventListener("change", updateVisibility);
+  form.addEventListener("input", updateVisibility);
 
   const addGuestRow = () => {
     const row = guestTemplate.content.firstElementChild.cloneNode(true);
+    guestCount += 1;
+    // Radios need a name unique to the row to form their own group.
+    row.querySelectorAll("input[type=radio]").forEach(el => { el.name = `guest${guestCount}-${el.dataset.name}`; });
     translate(row);
-    row.querySelector(".remove-guest").addEventListener("click", () => row.remove());
+    row.querySelector(".remove-guest").addEventListener("click", () => {
+      row.remove();
+      updateVisibility();
+    });
     guestList.append(row);
     return row;
   };
@@ -134,12 +192,25 @@ function initRsvp() {
     event.preventDefault();
 
     const data = collectRsvp(form);
-    if (!data.name || !data.phone || !data.attending) {
+    const attendingCount = data.people.filter(p => p.attending === "oui").length;
+    if (!data.name || !data.phone || !data.people[0].attending) {
       setStatus("rsvp.invalid", "error");
       return;
     }
-    if (data.lodging === "tipi" && !(Number.isInteger(Number(data.places)) && data.places >= 1)) {
+    if (data.people.some(p => !p.attending)) {
+      setStatus("rsvp.invalidGuests", "error");
+      return;
+    }
+    if (data.people.some(p => p.age && !isIntBetween(p.age, 0, 17))) {
+      setStatus("rsvp.invalidAge", "error");
+      return;
+    }
+    if (data.lodging === "tipi" && !isIntBetween(data.places, 1, attendingCount)) {
       setStatus("rsvp.invalidPlaces", "error");
+      return;
+    }
+    if (data.carpool === "propose" && !isIntBetween(data.carpoolSeats, 1, 8)) {
+      setStatus("rsvp.invalidSeats", "error");
       return;
     }
     if (!RSVP_ENDPOINT) {
