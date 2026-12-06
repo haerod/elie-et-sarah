@@ -136,7 +136,7 @@ function initRsvp() {
     event.preventDefault();
 
     const data = collectRsvp(form);
-    if (!data.name || !data.attending) {
+    if (!data.name || !data.phone || !data.attending) {
       setStatus("rsvp.invalid", "error");
       return;
     }

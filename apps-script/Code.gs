@@ -3,7 +3,7 @@
 
 const SHEET_NAME = "RSVP";
 const COLUMNS = [
-  "date", "name", "email", "attending", "count", "guests", "diet", "brunch",
+  "date", "name", "phone", "attending", "count", "guests", "diet", "brunch",
   "lodging", "places", "song", "message", "lang",
 ];
 
@@ -13,7 +13,7 @@ function doPost(e) {
   // Honeypot filled: silently drop bot submissions.
   if (data.website) return json({ ok: true });
 
-  if (!data.name || !data.attending) return json({ ok: false, error: "missing name or attending" });
+  if (!data.name || !data.phone || !data.attending) return json({ ok: false, error: "missing name, phone or attending" });
 
   const sheet = getSheet();
   const row = COLUMNS.map(col => (col === "date" ? new Date() : data[col] ?? ""));
