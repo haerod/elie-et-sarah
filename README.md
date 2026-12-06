@@ -37,7 +37,7 @@ Les réponses remplissent les lignes de l'onglet « Liste des invités » du Goo
 
 Après une modification de `Code.gs`, il faut **Déployer > Gérer les déploiements > Modifier (crayon) > Version : Nouvelle version > Déployer**, sinon l'ancienne version reste en ligne. L'URL ne change pas.
 
-Ce que le script écrit sur la ligne d'un invité : K « Réponse » = Oui, N « Sera présent(e) » = Oui / Non / Incertain, O « Régime spécial », et les colonnes du bloc « RSVP ». Il ne touche à aucune autre colonne. Une nouvelle réponse remplace la précédente.
+Ce que le script écrit sur la ligne d'un invité : K « Réponse » = Présent / Absent / Peut-être, O « Régime spécial », et les colonnes du bloc « RSVP ». Il ne touche à aucune autre colonne. Une nouvelle réponse remplace la précédente.
 
 ### Onglet « À trier »
 

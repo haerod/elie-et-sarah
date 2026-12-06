@@ -14,12 +14,11 @@ const TO_SORT_SHEET = "À trier";
 const HEADER_ROW = 2;
 const FIRST_GUEST_ROW = 3;
 
-// Existing columns, found by their header in row 2. Only K, N and O are ever written.
+// Existing columns, found by their header in row 2. Only K and O are ever written.
 const COL = {
   firstName: "Prénom",
   lastName: "Nom",
-  answered: "Réponse",
-  attending: "Sera présent(e)",
+  attending: "Réponse",     // dropdown: Présent / Absent / Peut-être
   diet: "Régime spécial",
   notes: "Remarques",       // the RSVP columns are inserted right after this one
   detailsBlock: "Enfants",  // first column of the "DÉTAILS" block, whose style the "RSVP" block copies
@@ -39,7 +38,7 @@ const TO_SORT_STATUS_COL = 7;
 const TO_SORT_DATA_COL = 8;
 
 // Form codes -> sheet labels. An unknown code throws.
-const ATTENDANCE = { oui: "Oui", non: "Non", incertain: "Incertain" };
+const ATTENDANCE = { oui: "Présent", non: "Absent", incertain: "Peut-être" };
 const YES_NO = { oui: "Oui", non: "Non", "": "" };
 const LODGING = { tipi: "Oui", autre: "Non", "": "" };
 const CARPOOL = { besoin: "Cherche une place", propose: "Propose des places", non: "Non", "": "" };
@@ -121,7 +120,6 @@ function onValidate(e) {
 
 function writeAnswer(sheet, cols, row, person, group, date) {
   const values = {
-    [COL.answered]: "Oui",
     [COL.attending]: label(ATTENDANCE, person.attending),
     [COL.diet]: text(person.diet),
     "Date RSVP": date,
