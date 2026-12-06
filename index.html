@@ -226,22 +226,9 @@
         </fieldset>
 
         <div class="if-tipi" data-show-if="lodging=tipi" hidden>
-          <p class="hint" data-i18n="rsvp.tipi.hint"></p>
-          <fieldset class="choice">
-            <legend data-i18n="rsvp.nights"></legend>
-            <label><input type="checkbox" name="nights" value="vendredi"> <span data-i18n="rsvp.nights.fri"></span></label>
-            <label><input type="checkbox" name="nights" value="samedi"> <span data-i18n="rsvp.nights.sat"></span></label>
-          </fieldset>
-
-          <fieldset class="choice">
-            <legend data-i18n="rsvp.share"></legend>
-            <label><input type="radio" name="share" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
-            <label><input type="radio" name="share" value="non"> <span data-i18n="rsvp.no.short"></span></label>
-          </fieldset>
-
-          <label data-show-if="share=oui" hidden>
-            <span data-i18n="rsvp.shareWith"></span>
-            <textarea name="shareWith" rows="2" data-i18n-placeholder="rsvp.shareWith.ph"></textarea>
+          <label>
+            <span data-i18n="rsvp.places"></span>
+            <input type="number" name="places" min="1" step="1" inputmode="numeric">
           </label>
         </div>
 

@@ -4,7 +4,7 @@
 const SHEET_NAME = "RSVP";
 const COLUMNS = [
   "date", "name", "email", "attending", "count", "guests", "diet", "brunch",
-  "lodging", "nights", "share", "shareWith", "song", "talent", "message", "lang",
+  "lodging", "places", "song", "message", "lang",
 ];
 
 function doPost(e) {

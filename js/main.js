@@ -80,7 +80,7 @@ function updateCountdown() {
 
 // ---------- RSVP ----------
 
-// Collects the visible, filled fields. Repeated names (guests, nights) are joined.
+// Collects the visible, filled fields. Repeated names (guests) are joined.
 function collectRsvp(form) {
   const data = { lang: currentLang };
   for (const el of form.elements) {
@@ -140,8 +140,8 @@ function initRsvp() {
       setStatus("rsvp.invalid", "error");
       return;
     }
-    if (data.lodging === "tipi" && !data.nights) {
-      setStatus("rsvp.invalidNights", "error");
+    if (data.lodging === "tipi" && !(Number.isInteger(Number(data.places)) && data.places >= 1)) {
+      setStatus("rsvp.invalidPlaces", "error");
       return;
     }
     if (!RSVP_ENDPOINT) {
