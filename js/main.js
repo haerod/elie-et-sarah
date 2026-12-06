@@ -1,5 +1,5 @@
 // URL of the deployed Google Apps Script web app (see README, "Brancher le RSVP").
-const RSVP_ENDPOINT = "";
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxMuQegyEOc_BEOARyRoL6D2eQtQ63sZDuyih5BnPMmQSEjk1E4eu_FKw0a_k-slDCx/exec";
 
 const WEDDING_DATE = new Date("2027-10-16T14:00:00+02:00");
 const SUPPORTED_LANGS = ["fr", "en"];
