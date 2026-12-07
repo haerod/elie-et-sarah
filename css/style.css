@@ -212,6 +212,7 @@ a { color: var(--accent); }
 .section-alt { background: var(--bg-alt); }
 .lead { text-align: center; color: var(--muted); max-width: 620px; margin-bottom: 2.5em; }
 .lead-after { margin-top: 2.5em; margin-bottom: 0; }
+.lead-note { display: block; margin-top: 1em; font-size: .85em; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
 .cards-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -297,6 +298,8 @@ a { color: var(--accent); }
   background: color-mix(in srgb, var(--gold) 10%, var(--surface));
 }
 .callout legend { float: left; padding: 0; } /* keeps the legend inside the box */
+.form .with-icon { display: flex; align-items: center; gap: 8px; }
+.legend-icon { width: 1.4em; height: 1.4em; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
 .choice label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .choice label > span { display: inline; margin: 0; font-weight: 400; font-size: 1rem; }
 .choice input { accent-color: var(--accent); width: 18px; height: 18px; }
@@ -323,6 +326,9 @@ a { color: var(--accent); }
 .faq details p { color: var(--muted); }
 .palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; list-style: none; padding: 0; margin: 0 auto; }
 @media (max-width: 600px) { .palette { max-width: 228px; } } /* 3 + 3 rows on phones */
+.dress-refs { display: flex; gap: 8px; margin-top: 2em; padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.dress-refs img { flex: none; height: 260px; width: auto; border-radius: 8px; scroll-snap-align: start; }
+@media (max-width: 600px) { .dress-refs img { height: 200px; } }
 .palette li {
   width: 64px; height: 64px; border-radius: 50%; background: var(--swatch);
   border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0, 0, 0, .12);

@@ -30,7 +30,6 @@ Un point est « done » quand ses critères sont remplis **en FR et en EN, sur m
 | **Parking** | ✅ | Sur le lieu, sans condition particulière. Une ligne dans « Lieu » suffit. |
 | **Accès PMR** | ✅ | Préciser que le lieu a un accès PMR. |
 | **Partage des photos** | ✅ | Lien cliquable sur le site vers un dossier Drive où les invités déposent leurs photos, + QR code à imprimer pour les tables le jour J. Dossier Drive : https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy (vérifier qu'il accepte les dépôts de tous ceux qui ont le lien). Lien et QR code (`assets/qr-photos.svg`) en place sur le site. Partage « tous ceux qui ont le lien » en Éditeur (vérifié), QR code testé au téléphone. |
-| **Ajouter à l'agenda** | ✅ | Bouton « Ajouter à mon agenda » : du samedi 16.10.2027 14h au dimanche 17.10.2027 vers 15h. |
 | **FAQ** | ✅ | Mettre à jour : tentes autorisées si les tipis sont complets ; garde d'enfants (voir RSVP) ; plus de paiement des tipis à ce stade ; nouvelle date limite. |
 | **Contact** | ✅ | Email des mariés + numéros d'Elie et de Sarah (fournis dans la conversation, pas recopiés ici). Les témoins seront ajoutés plus tard par Elie, le moment venu : retirer les numéros fictifs d'ici là. |
 

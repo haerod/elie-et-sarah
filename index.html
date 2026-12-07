@@ -43,7 +43,7 @@
       <h1 class="hero-names"><span>Sarah</span> <span class="amp">&amp;</span> <span>Elie</span></h1>
     </div>
     <p class="hero-date" data-i18n="hero.date"></p>
-    <p class="hero-place">Domaine de la Grande Canague · Montady</p>
+    <p class="hero-place">Domaine de la Grande Canague · Montady (34310)</p>
 
     <div class="countdown" aria-live="polite">
       <div><span id="cd-days">0</span><small data-i18n="cd.days"></small></div>
@@ -69,16 +69,12 @@
         <p data-i18n="programme.sun.text"></p>
       </article>
     </div>
-    <div class="btn-row btn-row-center">
-      <a class="btn btn-small" href="assets/mariage-sarah-elie.ics" download data-i18n="programme.calendar"></a>
-      <a class="btn btn-small btn-ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20de%20Sarah%20%26%20Elie&amp;dates=20271016T120000Z%2F20271017T130000Z&amp;location=Domaine%20de%20la%20Grande%20Canague%2C%20Montady" data-i18n="programme.google"></a>
-    </div>
   </section>
 
   <!-- DRESS CODE -->
   <section id="dresscode" class="section section-alt">
     <h2 data-i18n="dress.title"></h2>
-    <p class="lead" data-i18n="dress.text"></p>
+    <p class="lead" data-i18n-html="dress.text"></p>
     <ul class="palette" data-i18n-aria="dress.palette">
       <li style="--swatch: #f3e9d6"></li>
       <li style="--swatch: #e0a526"></li>
@@ -87,6 +83,17 @@
       <li style="--swatch: #9caf88"></li>
       <li style="--swatch: #1f6b4f"></li>
     </ul>
+    <div class="dress-refs" tabindex="0" role="region" data-i18n-aria="dress.refs">
+      <img src="assets/dresscode-reference.webp" data-i18n-alt="dress.refAlt" width="716" height="703" loading="lazy">
+      <img src="assets/dresscode-femme.webp" data-i18n-alt="dress.refWomanAlt" width="533" height="1055" loading="lazy">
+      <img src="assets/dresscode-homme.webp" data-i18n-alt="dress.refManAlt" width="734" height="1028" loading="lazy">
+      <img src="assets/dresscode-robe-verte.webp" data-i18n-alt="dress.refGreenAlt" width="700" height="1223" loading="lazy">
+      <img src="assets/dresscode-table.webp" data-i18n-alt="dress.refTableAlt" width="738" height="1025" loading="lazy">
+      <img src="assets/dresscode-epingles.webp" data-i18n-alt="dress.refPinsAlt" width="751" height="737" loading="lazy">
+      <img src="assets/dresscode-robe-jaune.webp" data-i18n-alt="dress.refYellowAlt" width="810" height="1041" loading="lazy">
+      <img src="assets/dresscode-couronne.webp" data-i18n-alt="dress.refCrownAlt" width="612" height="812" loading="lazy">
+      <img src="assets/dresscode-courges.jpg" data-i18n-alt="dress.refSquashAlt" width="870" height="1087" loading="lazy">
+    </div>
     <p class="lead lead-after" data-i18n="dress.shoes"></p>
   </section>
 
@@ -210,8 +217,8 @@
       </div>
 
       <fieldset class="guests" data-show-if="attending" hidden>
-        <legend data-i18n="rsvp.guests"></legend>
-        <p class="hint" data-i18n="rsvp.guests.hint"></p>
+        <legend class="with-icon"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.3 2.5-5.6 5.5-5.6s5.5 2.3 5.5 5.6"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.8 14.1c2.8-.3 5 1.8 5 4.9"/></svg><span data-i18n="rsvp.guests"></span></legend>
+        <p class="hint" data-i18n-html="rsvp.guests.hint"></p>
         <div class="guest-list"></div>
         <button type="button" class="btn btn-small btn-ghost add-guest" data-i18n="rsvp.guests.add"></button>
       </fieldset>
@@ -256,7 +263,7 @@
         </fieldset>
 
         <fieldset class="choice">
-          <legend data-i18n="rsvp.lodging"></legend>
+          <legend class="with-icon"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path d="M17 3.5v3M15.5 5h3"/></svg><span data-i18n="rsvp.lodging"></span></legend>
           <label><input type="radio" name="lodging" value="tipi"> <span data-i18n="rsvp.lodging.tipi"></span></label>
           <label><input type="radio" name="lodging" value="autre"> <span data-i18n="rsvp.lodging.other"></span></label>
         </fieldset>
@@ -268,7 +275,7 @@
         </label>
 
         <fieldset class="choice">
-          <legend data-i18n="rsvp.carpool"></legend>
+          <legend class="with-icon"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5v-3.2l1.8-4.6A2 2 0 0 1 7.2 7.5h9.6a2 2 0 0 1 1.9 1.2l1.8 4.6v3.2z"/><path d="M3.5 13.3h17"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg><span data-i18n="rsvp.carpool"></span></legend>
           <label><input type="radio" name="carpool" value="besoin"> <span data-i18n="rsvp.carpool.need"></span></label>
           <label><input type="radio" name="carpool" value="propose"> <span data-i18n="rsvp.carpool.offer"></span></label>
           <label><input type="radio" name="carpool" value="non"> <span data-i18n="rsvp.carpool.none"></span></label>
@@ -286,13 +293,13 @@
         </div>
 
         <label>
-          <span data-i18n="rsvp.song"></span>
+          <span class="with-icon"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path d="M9 9.5l10-2"/></svg><span data-i18n="rsvp.song"></span></span>
           <input type="text" name="song" data-i18n-placeholder="rsvp.song.ph">
         </label>
       </div>
 
       <label data-show-if="attending" hidden>
-        <span data-i18n="rsvp.message"></span>
+        <span class="with-icon"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg><span data-i18n="rsvp.message"></span></span>
         <textarea name="message" rows="3" data-i18n-placeholder="rsvp.message.ph"></textarea>
       </label>
 
