@@ -206,12 +206,12 @@ a { color: var(--accent); }
   text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
 }
 /* Mustard sets the site's main call to action apart from terracotta links and buttons */
-.btn-sticky { background: var(--gold); color: #241a14; }
+.btn-sticky { display: flex; align-items: center; gap: 10px; background: var(--gold); color: #241a14; }
 .btn-sticky:hover { background: color-mix(in srgb, var(--gold) 80%, #fff); }
 .btn-sticky.is-hidden { opacity: 0; pointer-events: none; }
 .btn-sticky[hidden] { display: none; }
-.btn-sticky-photos { display: flex; align-items: center; gap: 10px; }
-.sticky-icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+/* Flex centers the text line box, whose descender space puts the capitals above its middle: lift the icon to match */
+.sticky-icon { translate: 0 -1px; width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 
 /* ---------- Sections ---------- */
 
