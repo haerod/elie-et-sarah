@@ -35,10 +35,10 @@ Site de mariage informatif + RSVP, compatible PC et mobile, bilingue FR/EN, publ
 
 - Textes et rubriques, formulaire RSVP et branchement au Google Sheet : terminés (voir DEFINITION_OF_DONE.md, qui fait référence pour l'avancement).
 - Kit aquarelle intégré.
+- Mise en ligne : GitHub Pages (Deploy from a branch, `main`, `/ (root)`), site public à https://haerod.github.io/elie-et-sarah/. Un `git push` sur `main` le met à jour.
 
 ## Reste à faire
 
-1. Mise en ligne : le dépôt `origin` existe. Pousser `main`, puis activer **Settings > Pages > Deploy from a branch > main / (root)** et vérifier l'URL publique.
-2. Contacts des témoins dans la section Contact, à ajouter une fois que les mariés en auront discuté avec eux.
-3. FAQ « Comment rentrer après la soirée si je ne dors pas sur place ? » : à ajouter quand les mariés auront réglé la question de leur côté (taxis, navette, covoiturage…).
-4. Validation finale des textes par les mariés.
+1. Contacts des témoins dans la section Contact, à ajouter une fois que les mariés en auront discuté avec eux.
+2. FAQ « Comment rentrer après la soirée si je ne dors pas sur place ? » : à ajouter quand les mariés auront réglé la question de leur côté (taxis, navette, covoiturage…).
+3. Validation finale des textes par les mariés.
