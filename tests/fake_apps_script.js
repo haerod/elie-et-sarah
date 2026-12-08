@@ -27,9 +27,22 @@ class FakeRange {
     values.forEach((r, i) => r.forEach((v, j) => this.sheet.set(this.row + i, this.col + j, v)));
     return this;
   }
+  getA1Notation() { return `R${this.row}C${this.col}`; }
+  // Rules are kept as plain objects {type, list | range, ...} so that the test can read them.
   setDataValidation(rule) { this.sheet.validations[`${this.row},${this.col}`] = rule; return this; }
+  getDataValidation() {
+    const rule = this.sheet.validations[`${this.row},${this.col}`];
+    if (!rule) return null;
+    return {
+      getCriteriaType: () => rule.type,
+      getCriteriaValues: () => (rule.type === "VALUE_IN_LIST" ? [rule.list, rule.showDropdown]
+        : rule.type === "VALUE_IN_RANGE" ? [fake.sheets[rule.range[0]].getRange(...rule.range.slice(1)), true]
+        : []),
+    };
+  }
   insertCheckboxes() {
     this.sheet.checkboxes.push(`${this.row},${this.col}`);
+    this.setDataValidation({ type: "CHECKBOX" });
     return this.setValue(false);
   }
 }
@@ -75,8 +88,10 @@ const fake = {
       checkboxes: s.checkboxes,
     }]));
   },
-  reset(sheets) {
+  // validations: {sheet name: {"row,col": rule}}
+  reset(sheets, validations = {}) {
     this.sheets = Object.fromEntries(Object.entries(sheets).map(([name, rows]) => [name, new FakeSheet(name, rows)]));
+    Object.entries(validations).forEach(([name, rules]) => { this.sheets[name].validations = { ...rules }; });
   },
 };
 
@@ -85,10 +100,14 @@ const SpreadsheetApp = {
     getSheetByName: name => fake.sheets[name] || null,
     getSpreadsheetTimeZone: () => "Europe/Paris",
   }),
+  DataValidationCriteria: { CHECKBOX: "CHECKBOX", VALUE_IN_LIST: "VALUE_IN_LIST", VALUE_IN_RANGE: "VALUE_IN_RANGE" },
   newDataValidation: () => {
     const rule = {};
     const builder = {
-      requireValueInList(list, showDropdown) { rule.list = list; rule.showDropdown = showDropdown; return builder; },
+      requireValueInList(list, showDropdown) {
+        Object.assign(rule, { type: "VALUE_IN_LIST", list, showDropdown });
+        return builder;
+      },
       setAllowInvalid(allow) { rule.allowInvalid = allow; return builder; },
       build: () => rule,
     };

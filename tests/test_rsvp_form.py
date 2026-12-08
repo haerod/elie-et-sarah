@@ -218,9 +218,13 @@ def test_questions_follow_the_answers(site):
     expect(form.locator(".if-children")).to_be_hidden()
     expect(site.field("places")).to_be_hidden()
 
-    # A single person in a tipi is not asked how many places.
+    # Every tipi request asks how many places, for at most the people attending.
     site.choose("lodging", "tipi")
+    expect(site.field("places")).to_be_visible()
+    expect(site.field("places")).to_have_attribute("max", "1")
+    site.choose("lodging", "autre")
     expect(site.field("places")).to_be_hidden()
+    site.choose("lodging", "tipi")
 
     row = site.add_guest("Léo Martin")
     expect(row.locator(".g-diet")).to_be_hidden()
@@ -368,9 +372,19 @@ def test_full_reply_is_sent_and_thanked(site):
     expect(site.status()).to_have_text("")
 
 
-def test_single_tipi_request_counts_one_place(site):
+@pytest.mark.parametrize("places", ["", "2"])
+def test_single_tipi_request_needs_one_place(site, places):
     site.basics()
     site.choose("lodging", "tipi")
+    site.fill("places", places)
+    site.submit()
+    expect_rejected(site, "rsvp.invalidPlaces", site.field("places"))
+
+
+def test_single_tipi_request_is_sent(site):
+    site.basics()
+    site.choose("lodging", "tipi")
+    site.fill("places", "1")
     site.submit()
     expect(site.page.locator("#rsvp-done")).to_be_visible()
     assert site.payload()["places"] == "1"

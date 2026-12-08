@@ -159,7 +159,7 @@ function addToSort(ranked, person, group, date, isRespondent) {
 }
 
 // "Sent" value of the Invitation cell: ticked for a checkbox, otherwise the dropdown
-// option containing "envoy" (Envoyée, Envoyé...).
+// option saying sent (Envoyé, Envoyée, Envoyées...), not "À envoyer" nor "Non envoyée".
 function invitationSent(cell) {
   const rule = cell.getDataValidation();
   const type = rule && rule.getCriteriaType();
@@ -167,7 +167,7 @@ function invitationSent(cell) {
   const options = type === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST ? rule.getCriteriaValues()[0]
     : type === SpreadsheetApp.DataValidationCriteria.VALUE_IN_RANGE ? rule.getCriteriaValues()[0].getValues().flat()
     : [];
-  const sent = options.find(option => /envoy/i.test(option));
+  const sent = options.find(option => /envoy[ée]e?s?(?![a-z])/i.test(option) && !/(non|pas)\s+envoy/i.test(option));
   if (sent) return sent;
   throw new Error(`no "sent" value for the Invitation cell ${cell.getA1Notation()}`);
 }

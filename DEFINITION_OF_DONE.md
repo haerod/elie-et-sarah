@@ -77,7 +77,7 @@ Correspondance avec le RSVP (validée) :
 | RSVP | Colonne |
 |---|---|
 | Nom | B Prénom + C Nom (pour retrouver la ligne, jamais réécrits) |
-| Réponse reçue | J Invitation passe à « envoyée » (case cochée, ou option de la liste déroulante contenant « envoy ») |
+| Réponse reçue | J Invitation passe à « envoyée » (case cochée, ou option de la liste déroulante « Envoyé(e)(s) », jamais « À envoyer » ni « Non envoyée ») |
 | Présence | K Réponse (liste déroulante : Présent / Absent / Peut-être, « incertain » donne Peut-être). N Sera présent(e) n'est pas touchée. |
 | Régime alimentaire | O Régime spécial |
 | Téléphone, âge (enfants), brunch, place en tipi (+ nombre), covoiturage, garde d'enfants, chanson, message (« Autre chose à nous dire ? ») | Nouvelles colonnes, insérées entre P Remarques et Q Remerciements envoyés ?, sous un nouveau bloc d'en-tête « RSVP » |

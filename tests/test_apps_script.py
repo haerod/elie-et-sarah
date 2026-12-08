@@ -17,11 +17,11 @@ HEADERS = [
     "Réponse", "Enfants", "Nb d'invités", "Sera présent(e)", "Régime spécial", "Remarques",
     *RSVP_HEADERS, "Remerciements envoyés ?",
 ]
-WRITTEN = {"Réponse", "Régime spécial", *RSVP_HEADERS}  # the only guest columns the script may write
+WRITTEN = {"Invitation", "Réponse", "Régime spécial", *RSVP_HEADERS}  # the only guest columns the script may write
 
 GUESTS = [  # (first name, last name) from row 3
     ("Camille", "Martin"), ("Léo", "Martin"), ("Paul", "Martin"), ("Jean", "Dupont"), ("Jeanne", "Dupont"),
-    ("Hélène", "Lefèvre"), ("Anne", "Petit"), ("Anne", "Petit"),
+    ("Hélène", "Lefèvre"), ("Anne", "Petit"), ("Anne", "Petit"), ("Marc", "Sansliste"),
 ]
 FIRST_ROW = 3
 ROW = {f"{first} {last}": FIRST_ROW + i for i, (first, last) in enumerate(GUESTS)}
@@ -29,6 +29,23 @@ ROW = {f"{first} {last}": FIRST_ROW + i for i, (first, last) in enumerate(GUESTS
 
 def col(header):
     return HEADERS.index(header)
+
+
+# How each guest's "Invitation" cell is set up in the sheet: checkbox unless listed here.
+INVITATION_RULES = {
+    "Léo Martin": {"type": "VALUE_IN_LIST", "list": ["À envoyer", "Envoyée"], "showDropdown": True},
+    "Paul Martin": {"type": "VALUE_IN_RANGE", "range": ["Listes", 1, 1, 2, 1]},  # À faire / Envoyé
+    "Marc Sansliste": None,  # no checkbox nor dropdown
+}
+
+
+def initial_validations():
+    rules = {}
+    for name, row in ROW.items():
+        rule = INVITATION_RULES.get(name, {"type": "CHECKBOX"})
+        if rule:
+            rules[f"{row},{col('Invitation') + 1}"] = rule
+    return {"Liste des invités": rules}
 
 
 def initial_sheets():
@@ -39,12 +56,15 @@ def initial_sheets():
     for first, last in GUESTS:
         row = [""] * len(HEADERS)
         row[col("Prénom")], row[col("Nom")] = first, last
+        if f"{first} {last}" not in INVITATION_RULES:
+            row[col("Invitation")] = False
         row[col("Ville")], row[col("Enfants")], row[col("Nb d'invités")] = "Paris", "1 enfant", 2
         row[col("Remarques")], row[col("Remerciements envoyés ?")] = f"note {first}", "Non"
         guests.append(row)
     return {
         "Liste des invités": [block, HEADERS, *guests],
         "Historique": [["Date", "Réponse brute"]],
+        "Listes": [["À faire"], ["Envoyé"]],
         "À trier": [["Date", "Nom saisi", "Répondu par", "Présence", "Invité", "Valider", "Statut", "Données"]],
     }
 
@@ -82,7 +102,7 @@ def page(browser):
 
 @pytest.fixture
 def script(page):
-    page.evaluate("sheets => fake.reset(sheets)", initial_sheets())
+    page.evaluate("([sheets, rules]) => fake.reset(sheets, rules)", [initial_sheets(), initial_validations()])
     return Script(page)
 
 
@@ -115,7 +135,7 @@ def test_reply_from_the_form_fills_each_person_row(script):
     camille = script.guest("Camille Martin")
     assert isinstance(camille.pop("Date RSVP"), dict)
     assert {h: camille[h] for h in WRITTEN - {"Date RSVP"}} == {
-        "Réponse": "Présent", "Régime spécial": "Végétarienne", "Répondu par": "camille  MARTIN",
+        "Invitation": True, "Réponse": "Présent", "Régime spécial": "Végétarienne", "Répondu par": "camille  MARTIN",
         "Téléphone": "06 12 34 56 78", "Âge": "", "Brunch": "Oui", "Tipi": "Oui", "Places tipi": 2,
         "Covoiturage": "Propose des places", "Places covoit.": 3, "Ville covoit.": "Lyon",
         "Garde d'enfants": "Oui", "Chanson": "Le Freak - Chic", "Message": "À très vite !",
@@ -125,8 +145,12 @@ def test_reply_from_the_form_fills_each_person_row(script):
     assert (leo["Tipi"], leo["Répondu par"], leo["Téléphone"]) == ("Oui", "camille  MARTIN", "06 12 34 56 78")
     paul = script.guest("Paul Martin")
     assert (paul["Réponse"], paul["Brunch"]) == ("Absent", "")
+    # Invitation marked as sent whatever the cell is: checkbox, dropdown, dropdown from a range.
+    assert [g["Invitation"] for g in (camille, leo, paul)] == [True, "Envoyée", "Envoyé"]
+    # Tipi places count for the household: on the respondent's row only.
+    assert [g["Places tipi"] for g in (camille, leo, paul)] == [2, "", ""]
 
-    assert script.guest("Jean Dupont")["Réponse"] == ""
+    assert (script.guest("Jean Dupont")["Réponse"], script.guest("Jean Dupont")["Invitation"]) == ("", False)
     assert_only_rsvp_columns_written(script)
     assert script.to_sort() == []
     history = script.sheets()["Historique"]["cells"]
@@ -154,7 +178,8 @@ def test_new_reply_replaces_the_previous_one(script):
 def test_honeypot_drops_bots_silently(script):
     assert script.post(payload(website="http://spam.example")) == {"ok": True}
     assert script.sheets() == script.page.evaluate(
-        "sheets => { fake.reset(sheets); return fake.dump(); }", initial_sheets())
+        "([sheets, rules]) => { fake.reset(sheets, rules); return fake.dump(); }",
+        [initial_sheets(), initial_validations()])
 
 
 @pytest.mark.parametrize("changes", [
@@ -174,6 +199,32 @@ def test_malformed_body_is_refused(script):
 def test_unknown_answer_code_is_refused(script):
     data = payload(people=[{**FULL_PAYLOAD["people"][0], "attending": "peut-etre"}])
     assert script.post(data) == {"ok": False, "error": "Error: unknown value: peut-etre"}
+
+
+@pytest.mark.parametrize("options, sent", [
+    (["À envoyer", "Envoyée"], "Envoyée"),
+    (["Non envoyée", "Envoyé"], "Envoyé"),
+    (["Pas envoyée", "Envoyées"], "Envoyées"),
+    (["à envoyer", "envoye"], "envoye"),
+    (["À envoyer", "Non envoyée"], None),
+])
+def test_invitation_dropdown_takes_the_sent_option(script, options, sent):
+    cell = f"{ROW['Léo Martin']},{col('Invitation') + 1}"
+    script.page.evaluate("([cell, list]) => { fake.sheets['Liste des invités'].validations[cell] ="
+                         " { type: 'VALUE_IN_LIST', list, showDropdown: true }; }", [cell, options])
+    answer = script.post(FULL_PAYLOAD)
+    if sent:
+        assert answer == {"ok": True}
+        assert script.guest("Léo Martin")["Invitation"] == sent
+    else:
+        assert answer["ok"] is False and 'no "sent" value for the Invitation cell' in answer["error"]
+
+
+def test_invitation_cell_without_sent_value_is_refused(script):
+    data = payload(name="Marc Sansliste", people=[{**FULL_PAYLOAD["people"][0], "name": "Marc Sansliste"}])
+    answer = script.post(data)
+    assert answer["ok"] is False
+    assert 'no "sent" value for the Invitation cell' in answer["error"]
 
 
 def test_free_text_cannot_become_a_formula(script):
@@ -240,10 +291,19 @@ def test_validate_fills_the_chosen_guest(script):
     assert (helene["Réponse"], helene["Régime spécial"], helene["Brunch"], helene["Répondu par"], helene["Tipi"]) == \
         ("Peut-être", "Vegan", "Ne sait pas", "Camille Martin", "Oui")
     assert isinstance(helene["Date RSVP"], dict)
+    assert (helene["Invitation"], helene["Places tipi"]) == (True, "")  # a companion: no tipi places
     row = script.to_sort()[0]
     assert row[5] is True
     assert row[6] == f"Rattaché à la ligne {ROW['Hélène Lefèvre']} le dd.MM.yyyy HH:mm@Europe/Paris"
     assert_only_rsvp_columns_written(script)
+
+
+def test_validated_respondent_gets_the_tipi_places(script):
+    script.post(payload(name="Camile", people=[{**FULL_PAYLOAD["people"][0], "name": "Camile"}]))
+    script.edit_to_sort(2, 5, "Camille Martin")
+    script.edit_to_sort(2, 6, True)
+    camille = script.guest("Camille Martin")
+    assert (camille["Réponse"], camille["Places tipi"], camille["Invitation"]) == ("Présent", 2, True)
 
 
 @pytest.mark.parametrize("guest, message", [
