@@ -23,6 +23,25 @@ python3 -m http.server 8000
 
 Puis ouvrir http://localhost:8000.
 
+## Tester le formulaire RSVP
+
+Tests automatiques dans `tests/` : le formulaire dans un vrai navigateur (validation, questions affichées ou masquées, données envoyées, remerciement, erreurs, anglais, mobile) et `apps-script/Code.gs` sur un faux Google Sheet (correspondance des noms, « À trier », « Valider », « Historique »). Rien n'est envoyé à Google.
+
+Installation (une fois) :
+
+```bash
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium-headless-shell
+```
+
+Lancer :
+
+```bash
+python -m pytest tests
+```
+
+Avec `--live`, deux requêtes de plus vérifient que le script déployé répond. Elles sont refusées ou ignorées par le script : rien n'est écrit dans le Sheet.
+
 ## Brancher le RSVP (Google Sheets)
 
 Les réponses remplissent les lignes de l'onglet « Liste des invités » du Google Sheet « Planification du mariage ». Le script retrouve chaque personne par son nom (sans tenir compte des accents, des majuscules, de l'ordre prénom/nom ni des petites fautes). S'il n'est pas sûr, la personne va dans l'onglet « À trier ». Toutes les réponses brutes sont gardées dans « Historique ».

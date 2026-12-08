@@ -279,6 +279,28 @@ function initStickyButton() {
     .observe(document.getElementById("rsvp"));
 }
 
+// ---------- Reveal IBAN and phone numbers ----------
+
+// Kept base64-encoded in the HTML so that simple scrapers don't harvest them.
+function initReveal() {
+  document.querySelectorAll(".reveal").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.previousElementSibling;
+      const value = atob(target.dataset.secret);
+      if ("tel" in target.dataset) {
+        const link = document.createElement("a");
+        link.href = "tel:" + value.replace(/\s/g, "");
+        link.textContent = value;
+        target.replaceChildren(link);
+      } else {
+        target.textContent = value;
+      }
+      button.nextElementSibling?.removeAttribute("hidden");
+      button.remove();
+    });
+  });
+}
+
 // ---------- IBAN copy ----------
 
 function initIbanCopy() {
@@ -296,6 +318,7 @@ initLangSwitch();
 initMenu();
 initRsvp();
 initStickyButton();
+initReveal();
 initIbanCopy();
 applyLang(detectLang());
 setInterval(updateCountdown, 30000);

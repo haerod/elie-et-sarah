@@ -3,12 +3,12 @@
   --bg-alt: #f3e6d3;
   --surface: #fffaf3;
   --text: #3b2a20;
-  --muted: #7a6455;
-  --accent: #b5552b;        /* terracotta */
-  --accent-strong: #8f3e1c;
-  --gold: #c9922e;          /* mustard */
-  --wine: #7a2e2a;          /* burgundy */
-  --olive: #5e6b3f;
+  --muted: #6b5a4c;
+  --accent: #a8481f;        /* terracotta */
+  --accent-strong: #8a3b14;
+  --gold: #e0a526;          /* mustard, decoration only */
+  --wine: #1f5a42;          /* forest green, headings */
+  --olive: #7b5a12;         /* dark mustard, small labels */
   --border: #e3d2bb;
   --on-accent: #fffaf3;
   --shadow: 0 6px 24px rgba(91, 52, 26, .08);
@@ -32,8 +32,8 @@
     --accent: #d9774a;
     --accent-strong: #e8936b;
     --gold: #e0ac4f;
-    --wine: #c9675f;
-    --olive: #9fae78;
+    --wine: #8cc0a2;
+    --olive: #e0ac4f;
     --border: #4a382b;
     --on-accent: #241a14;
     --shadow: 0 6px 24px rgba(0, 0, 0, .3);
@@ -48,8 +48,8 @@
   --accent: #d9774a;
   --accent-strong: #e8936b;
   --gold: #e0ac4f;
-  --wine: #c9675f;
-  --olive: #9fae78;
+  --wine: #8cc0a2;
+  --olive: #e0ac4f;
   --border: #4a382b;
   --on-accent: #241a14;
   --shadow: 0 6px 24px rgba(0, 0, 0, .3);
@@ -226,7 +226,7 @@ a { color: var(--accent); }
 .card-day { text-transform: uppercase; letter-spacing: .15em; font-size: .78rem; font-weight: 700; color: var(--olive); margin: 0; }
 .card-time { font-family: var(--font-title); font-size: 2rem; color: var(--accent); margin: 0 0 .2em; }
 
-.plain { list-style: none; padding: 0; margin: 0; }
+.plain { list-style: none; padding: 0; margin: 0 auto; }
 .plain li { padding: 6px 0; border-bottom: 1px dashed var(--border); }
 
 .stay-list { list-style: none; padding: 0; margin: 0 0 1em; }
@@ -265,12 +265,12 @@ a { color: var(--accent); }
   font: 1rem var(--font-body); color: var(--text);
   background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
 }
-.form input:focus, .form textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .form textarea { resize: vertical; }
 .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .if-attending, .sub { display: flex; flex-direction: column; gap: 18px; }
 .sub { padding-left: 16px; border-left: 3px solid var(--border); }
-.form [hidden], .form[hidden] { display: none !important; }
+[hidden] { display: none !important; }
 .form input.invalid { border-color: var(--wine); box-shadow: 0 0 0 1px var(--wine); }
 .form fieldset.invalid { outline: 2px solid var(--wine); outline-offset: 6px; border-radius: 8px; }
 .rsvp-done { align-items: center; text-align: center; }
@@ -342,6 +342,6 @@ a { color: var(--accent); }
 /* ---------- Footer ---------- */
 
 /* Extra bottom padding keeps the footer text clear of the sticky RSVP button */
-.footer { text-align: center; padding: 48px var(--gutter) 104px; background: #6b2824; color: #f6e7d6; }
+.footer { text-align: center; padding: 48px var(--gutter) 104px; background: #1f5a42; color: #f6e7d6; }
 .footer p { margin: 0; }
 .footer-names { font-family: var(--font-script); font-size: 3.2rem; line-height: 1.3; word-spacing: .15em; }

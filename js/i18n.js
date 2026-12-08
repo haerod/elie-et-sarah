@@ -139,6 +139,8 @@ window.TRANSLATIONS = {
     "gifts.iban": "IBAN",
     "gifts.copy": "Copier",
     "gifts.copied": "Copié !",
+    "reveal.iban": "Afficher l'IBAN",
+    "reveal.phone": "Afficher le numéro",
 
     "photos.title": "Partage tes photos",
     "photos.text": "Pendant et après le mariage, dépose tes photos et vidéos dans notre dossier partagé : tu peux aussi y retrouver celles des autres invités !",
@@ -298,6 +300,8 @@ window.TRANSLATIONS = {
     "gifts.iban": "IBAN",
     "gifts.copy": "Copy",
     "gifts.copied": "Copied!",
+    "reveal.iban": "Show IBAN",
+    "reveal.phone": "Show number",
 
     "photos.title": "Share your photos",
     "photos.text": "During and after the wedding, add your photos and videos to our shared folder: you can also see everyone else's there!",
