@@ -20,11 +20,12 @@
   <nav id="nav" class="nav">
     <a href="#programme" data-i18n="nav.programme"></a>
     <a href="#dresscode" data-i18n="nav.dress"></a>
+    <a href="#photos" data-i18n="nav.photos"></a>
     <a href="#lieu" data-i18n="nav.lieu"></a>
     <a href="#hebergement" data-i18n="nav.hebergement"></a>
-    <a href="#rsvp" data-i18n="nav.rsvp"></a>
     <a href="#cadeaux" data-i18n="nav.gifts"></a>
     <a href="#faq" data-i18n="nav.faq"></a>
+    <a href="#rsvp" data-i18n="nav.rsvp"></a>
     <a href="#contact" data-i18n="nav.contact"></a>
     <div class="lang-switch">
       <button type="button" data-lang="fr">FR</button>
@@ -97,8 +98,19 @@
     <p class="lead lead-after" data-i18n="dress.shoes"></p>
   </section>
 
+  <!-- PHOTOS -->
+  <section id="photos" class="section">
+    <h2 data-i18n="photos.title"></h2>
+    <p class="lead" data-i18n="photos.text"></p>
+    <div class="photos-share">
+      <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy" data-i18n="photos.cta"></a>
+      <img class="qr" src="assets/qr-photos.svg" data-i18n-alt="photos.qrAlt" width="220" height="220" loading="lazy">
+      <p class="hint" data-i18n="photos.qr"></p>
+    </div>
+  </section>
+
   <!-- LIEU -->
-  <section id="lieu" class="section">
+  <section id="lieu" class="section section-alt">
     <h2 data-i18n="lieu.title"></h2>
     <div class="split">
       <div>
@@ -124,7 +136,7 @@
   </section>
 
   <!-- HEBERGEMENT -->
-  <section id="hebergement" class="section section-alt">
+  <section id="hebergement" class="section">
     <h2 data-i18n="heb.title"></h2>
     <div class="cards">
       <article class="card">
@@ -176,8 +188,33 @@
     </div>
   </section>
 
+  <!-- CADEAUX -->
+  <section id="cadeaux" class="section section-alt">
+    <h2 data-i18n="gifts.title"></h2>
+    <p class="lead" data-i18n="gifts.text"></p>
+    <dl class="card bank">
+      <dt data-i18n="gifts.holder"></dt>
+      <dd>Elie Buglione</dd>
+      <dt data-i18n="gifts.iban"></dt>
+      <dd class="iban">FR76 1759 8000 0100 0189 0313 615</dd>
+    </dl>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <h2 data-i18n="faq.title"></h2>
+    <div class="faq">
+      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+      <details><summary data-i18n="faq.q2"></summary><p data-i18n-html="faq.a2"></p></details>
+      <details><summary data-i18n="faq.q3"></summary><p data-i18n-html="faq.a3"></p></details>
+      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+      <details><summary data-i18n="faq.q5"></summary><p data-i18n-html="faq.a5"></p></details>
+      <details><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+    </div>
+  </section>
+
   <!-- RSVP -->
-  <section id="rsvp" class="section">
+  <section id="rsvp" class="section section-alt">
     <h2 data-i18n="rsvp.title"></h2>
     <p class="lead" data-i18n="rsvp.intro"></p>
 
@@ -310,42 +347,6 @@
       <button class="btn" type="submit" data-i18n="rsvp.submit"></button>
       <p class="form-status" role="status"></p>
     </form>
-  </section>
-
-  <!-- CADEAUX -->
-  <section id="cadeaux" class="section section-alt">
-    <h2 data-i18n="gifts.title"></h2>
-    <p class="lead" data-i18n="gifts.text"></p>
-    <dl class="card bank">
-      <dt data-i18n="gifts.holder"></dt>
-      <dd>Elie Buglione</dd>
-      <dt data-i18n="gifts.iban"></dt>
-      <dd class="iban">FR76 1759 8000 0100 0189 0313 615</dd>
-    </dl>
-  </section>
-
-  <!-- PHOTOS -->
-  <section id="photos" class="section">
-    <h2 data-i18n="photos.title"></h2>
-    <p class="lead" data-i18n="photos.text"></p>
-    <div class="photos-share">
-      <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy" data-i18n="photos.cta"></a>
-      <img class="qr" src="assets/qr-photos.svg" data-i18n-alt="photos.qrAlt" width="220" height="220" loading="lazy">
-      <p class="hint" data-i18n="photos.qr"></p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section section-alt">
-    <h2 data-i18n="faq.title"></h2>
-    <div class="faq">
-      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
-      <details><summary data-i18n="faq.q2"></summary><p data-i18n-html="faq.a2"></p></details>
-      <details><summary data-i18n="faq.q3"></summary><p data-i18n-html="faq.a3"></p></details>
-      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
-      <details><summary data-i18n="faq.q5"></summary><p data-i18n-html="faq.a5"></p></details>
-      <details><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
-    </div>
   </section>
 
   <!-- CONTACT -->

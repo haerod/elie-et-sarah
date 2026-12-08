@@ -103,7 +103,7 @@ a { color: var(--accent); }
 .nav a:hover { color: var(--accent); }
 /* Tighter menu just above the burger breakpoint, so all links stay on one line */
 @media (max-width: 1000px) {
-  .nav { gap: 14px; }
+  .nav { gap: 10px; }
   .nav a { font-size: .88rem; white-space: nowrap; }
 }
 
