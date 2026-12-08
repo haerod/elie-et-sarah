@@ -10,9 +10,9 @@ Site de mariage informatif + RSVP, compatible PC et mobile, bilingue FR/EN, publ
 - Date : samedi 16.10.2027, début à 14h. Brunch facultatif le dimanche 17.10.2027.
 - Lieu unique : Domaine de la Grande Canague, Montady (Hérault), https://domainelagrandecanague.fr/
 - Environ 100 invités, tous invités à tout. Le brunch est seulement pour ceux qui le veulent.
-- Tipis sur place (4 places max par tipi), réservés auprès des mariés via le formulaire RSVP, à la charge des invités : 30 €/personne/nuit, payé par virement au plus tard le 01.10.2027 (la place est réservée à réception). Priorité aux tipis remplis à 3 ou 4.
+- Tipis sur place (4 places max par tipi), réservés auprès des mariés via le formulaire RSVP, à la charge des invités : 30 €/personne/nuit. Rien à payer au moment du RSVP : les mariés organisent ensuite la répartition et préviennent les invités. Tentes autorisées si les tipis sont complets.
 - Programme volontairement peu détaillé.
-- Liste de mariage : pas encore décidée.
+- Pas de liste de mariage : RIB affiché sur le site pour la lune de miel, boîte à enveloppes sur place.
 
 ## Choix techniques
 
@@ -20,9 +20,9 @@ Site de mariage informatif + RSVP, compatible PC et mobile, bilingue FR/EN, publ
 - `index.html` : toutes les sections (accueil + compte à rebours, programme, lieu + carte, hébergement, RSVP, liste de mariage, FAQ, contact).
 - `js/i18n.js` : tous les textes dans `window.TRANSLATIONS.fr` / `.en`. Le HTML les référence avec `data-i18n`, `data-i18n-html`, `data-i18n-placeholder` et `data-i18n-aria`. Une clé manquante lève une erreur (fail fast, voulu).
 - `js/main.js` : choix de la langue (localStorage puis langue du navigateur), menu mobile, compte à rebours vers `2027-10-16T14:00:00+02:00`, envoi du RSVP.
-- RSVP : `fetch` POST en `text/plain` (pour éviter le preflight CORS) vers un Web App Google Apps Script (`apps-script/Code.gs`), qui ajoute une ligne dans l'onglet `RSVP` d'un Google Sheet. Un champ honeypot `website` filtre les bots. `RSVP_ENDPOINT` est encore vide dans `main.js` : tant qu'il l'est, le formulaire affiche un message « non configuré ». La procédure de branchement est dans le README.
+- RSVP : `fetch` POST en `text/plain` (pour éviter le preflight CORS) vers un Web App Google Apps Script (`apps-script/Code.gs`), qui remplit les lignes du Google Sheet des invités (correspondance approchée sur le nom, onglets « À trier » et « Historique »). Un champ honeypot `website` filtre les bots. `RSVP_ENDPOINT` est renseigné dans `main.js`. Détails dans le README et dans DEFINITION_OF_DONE.md.
 - `css/style.css` : variables de couleur sur `:root`, mode sombre via `prefers-color-scheme` et `[data-theme]`. Palette : crème #fbf5ec, terracotta #b5552b, moutarde #c9922e, bordeaux #7a2e2a, olive #5e6b3f. Polices Google Fonts : Parisienne (prénoms), Cormorant Garamond (titres), Nunito Sans (texte). Menu burger sous 820px.
-- Ornement de feuilles SVG provisoire dans le hero (`<symbol id="leaf">`), à remplacer par les illustrations achetées dans `assets/`.
+- Illustrations aquarelle achetées dans `assets/` (couronne du hero, brin, citrouilles).
 
 ## Conventions
 
@@ -33,15 +33,11 @@ Site de mariage informatif + RSVP, compatible PC et mobile, bilingue FR/EN, publ
 
 ## Fait
 
-- Site complet avec textes modèles FR/EN (commits `c259f9c`, `a134f0a`).
-- Problèmes visuels corrigés : taille et rognage des feuilles SVG, labels radio, « 14h00 » non traduit, contraste du footer en mode sombre.
+- Textes et rubriques, formulaire RSVP et branchement au Google Sheet : terminés (voir DEFINITION_OF_DONE.md, qui fait référence pour l'avancement).
+- Kit aquarelle intégré.
 
 ## Reste à faire
 
-1. Créer le dépôt GitHub public (ex. `elie-et-sarah`) et pousser `main`. Puis activer **Settings > Pages > Deploy from a branch > main / (root)**. URL : `https://<pseudo>.github.io/elie-et-sarah/`.
-2. Intégrer le kit aquarelle quand il sera acheté : couronne ou cadre pour le hero, bouquet d'angle ou guirlande, feuilles isolées. Adapter la palette aux couleurs du kit si besoin.
-3. Déployer le Apps Script et renseigner `RSVP_ENDPOINT`.
-4. Numéros des témoins (actuellement `06 00 00 00 00` dans la section Contact).
-5. Confirmer la date limite RSVP (15.08.2027 en exemple, dans `rsvp.intro` et `faq.a4`).
-6. Liste de mariage.
-7. Vérifier les infos d'accès (adresse exacte, gare, aéroport, parking), qui ont été rédigées sans pouvoir consulter le site du domaine.
+1. Mise en ligne : le dépôt `origin` existe. Pousser `main`, puis activer **Settings > Pages > Deploy from a branch > main / (root)** et vérifier l'URL publique.
+2. Numéros des témoins dans la section Contact, à ajouter par Elie le moment venu.
+3. Validation finale des textes par les mariés.
