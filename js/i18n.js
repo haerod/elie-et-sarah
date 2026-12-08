@@ -139,7 +139,7 @@ window.TRANSLATIONS = {
     "gifts.iban": "IBAN",
     "gifts.copy": "Copier",
     "gifts.copied": "Copié !",
-    "reveal.iban": "Afficher l'IBAN",
+    "reveal.bank": "Afficher les coordonnées bancaires",
     "reveal.phone": "Afficher le numéro",
 
     "photos.title": "Partage tes photos",
@@ -300,7 +300,7 @@ window.TRANSLATIONS = {
     "gifts.iban": "IBAN",
     "gifts.copy": "Copy",
     "gifts.copied": "Copied!",
-    "reveal.iban": "Show IBAN",
+    "reveal.bank": "Show bank details",
     "reveal.phone": "Show number",
 
     "photos.title": "Share your photos",

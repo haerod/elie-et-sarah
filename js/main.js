@@ -291,7 +291,7 @@ function initStickyButton() {
     .observe(document.getElementById(photos ? "photos" : "rsvp"));
 }
 
-// ---------- Reveal IBAN and phone numbers ----------
+// ---------- Reveal bank details and phone numbers ----------
 
 // Kept base64-encoded in the HTML so that simple scrapers don't harvest them.
 function initReveal() {
@@ -307,9 +307,16 @@ function initReveal() {
       } else {
         target.textContent = value;
       }
-      button.nextElementSibling?.removeAttribute("hidden");
       button.remove();
     });
+  });
+
+  const bankButton = document.querySelector(".reveal-bank");
+  bankButton.addEventListener("click", () => {
+    const bank = document.querySelector(".bank");
+    bank.querySelectorAll("[data-secret]").forEach((el) => { el.textContent = atob(el.dataset.secret); });
+    bank.removeAttribute("hidden");
+    bankButton.remove();
   });
 }
 

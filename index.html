@@ -187,11 +187,12 @@
   <section id="cadeaux" class="section">
     <h2 data-i18n="gifts.title"></h2>
     <p class="lead" data-i18n-html="gifts.text"></p>
-    <dl class="card bank">
+    <button type="button" class="reveal-bank btn btn-small btn-ghost" data-i18n="reveal.bank"></button>
+    <dl class="card bank" hidden>
       <dt data-i18n="gifts.holder"></dt>
-      <dd>Elie Buglione</dd>
+      <dd data-secret="RWxpZSBCdWdsaW9uZQ=="></dd>
       <dt data-i18n="gifts.iban"></dt>
-      <dd class="iban"><span class="iban-value" data-secret="RlI3NiAxNzU5IDgwMDAgMDEwMCAwMTg5IDAzMTMgNjE1"></span> <button type="button" class="reveal btn btn-small btn-ghost" data-i18n="reveal.iban"></button> <button type="button" class="copy-iban btn btn-small btn-ghost" data-i18n="gifts.copy" hidden></button></dd>
+      <dd class="iban"><span class="iban-value" data-secret="RlI3NiAxNzU5IDgwMDAgMDEwMCAwMTg5IDAzMTMgNjE1"></span> <button type="button" class="copy-iban btn btn-small btn-ghost" data-i18n="gifts.copy"></button></dd>
     </dl>
   </section>
 
