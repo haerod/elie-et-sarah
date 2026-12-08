@@ -271,10 +271,10 @@ a { color: var(--accent); }
 .if-attending, .sub { display: flex; flex-direction: column; gap: 18px; }
 .sub { padding-left: 16px; border-left: 3px solid var(--border); }
 [hidden] { display: none !important; }
-.form input.invalid { border-color: var(--wine); box-shadow: 0 0 0 1px var(--wine); }
-.form fieldset.invalid { outline: 2px solid var(--wine); outline-offset: 6px; border-radius: 8px; }
+.form input.invalid { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.form fieldset.invalid { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
 .rsvp-done { align-items: center; text-align: center; }
-.rsvp-done p { margin: 0; font-family: var(--font-title); font-size: 1.5rem; color: var(--olive); }
+.rsvp-done p { margin: 0; font-family: var(--font-title); font-size: 1.5rem; color: var(--wine); }
 .form.rsvp-done .btn { align-self: center; }
 .form .hint { margin: -2px 0 0; font-size: .9rem; color: var(--muted); }
 .guests { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -292,7 +292,7 @@ a { color: var(--accent); }
   flex: none; width: 44px; border: 1px solid var(--border); border-radius: 10px;
   background: var(--bg); color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
-.remove-guest:hover { color: var(--wine); border-color: var(--wine); }
+.remove-guest:hover { color: var(--accent); border-color: var(--accent); }
 .choice { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .choice legend { width: 100%; }
 .choice .hint { width: 100%; margin: -4px 0 2px; }
@@ -308,8 +308,8 @@ a { color: var(--accent); }
 .choice input { accent-color: var(--accent); width: 18px; height: 18px; }
 .form .btn { align-self: flex-start; }
 .form-status { margin: 0; font-weight: 600; min-height: 1.5em; }
-.form-status[data-kind="success"] { color: var(--olive); }
-.form-status[data-kind="error"] { color: var(--wine); }
+.form-status[data-kind="success"] { color: var(--wine); }
+.form-status[data-kind="error"] { color: var(--accent); }
 .hp { position: absolute; left: -9999px; }
 
 /* ---------- FAQ ---------- */
