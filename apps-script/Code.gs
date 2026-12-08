@@ -14,10 +14,11 @@ const TO_SORT_SHEET = "À trier";
 const HEADER_ROW = 2;
 const FIRST_GUEST_ROW = 3;
 
-// Existing columns, found by their header in row 2. Only K and O are ever written.
+// Existing columns, found by their header in row 2.
 const COL = {
   firstName: "Prénom",
   lastName: "Nom",
+  invitation: "Invitation", // marked as sent once the guest answers (checkbox or dropdown)
   attending: "Réponse",     // dropdown: Présent / Absent / Peut-être
   diet: "Régime spécial",
   notes: "Remarques",       // the RSVP columns are inserted right after this one
@@ -76,14 +77,15 @@ function recordRsvp(data) {
   const cols = guestColumns(guestSheet);
   const guests = readGuests(guestSheet, cols);
   const usedRows = new Set();
-  data.people.forEach(person => {
+  data.people.forEach((person, i) => {
+    const isRespondent = i === 0; // the form puts the respondent first
     const ranked = rankGuests(guests, person.name);
     const [best, second] = ranked;
     if (isConfident(best, second) && !usedRows.has(best.guest.row)) {
       usedRows.add(best.guest.row);
-      writeAnswer(guestSheet, cols, best.guest.row, person, data, date);
+      writeAnswer(guestSheet, cols, best.guest.row, person, data, date, isRespondent);
     } else {
-      addToSort(ranked, person, data, date);
+      addToSort(ranked, person, data, date, isRespondent);
     }
   });
 }
@@ -112,15 +114,17 @@ function onValidate(e) {
     if (matches.length > 1) return refuse("Plusieurs invités portent ce nom : remplir leur ligne à la main.");
 
     const stored = JSON.parse(values[TO_SORT_DATA_COL - 1]);
-    writeAnswer(guestSheet, cols, matches[0].row, stored.person, stored.group, new Date(stored.date));
+    writeAnswer(guestSheet, cols, matches[0].row, stored.person, stored.group, new Date(stored.date), stored.isRespondent);
     status.setValue(`Rattaché à la ligne ${matches[0].row} le ${formatNow()}`);
   });
 }
 
 // ---------- Writing ----------
 
-function writeAnswer(sheet, cols, row, person, group, date) {
+// Tipi places are for the whole household: written on the respondent's row only.
+function writeAnswer(sheet, cols, row, person, group, date, isRespondent) {
   const values = {
+    [COL.invitation]: invitationSent(sheet.getRange(row, cols[COL.invitation])),
     [COL.attending]: label(ATTENDANCE, person.attending),
     [COL.diet]: text(person.diet),
     "Date RSVP": date,
@@ -129,7 +133,7 @@ function writeAnswer(sheet, cols, row, person, group, date) {
     "Âge": number(person.age),
     "Brunch": label(BRUNCH, person.brunch),
     "Tipi": label(LODGING, group.lodging),
-    "Places tipi": group.lodging === "tipi" ? number(group.places) : "",
+    "Places tipi": isRespondent && group.lodging === "tipi" ? number(group.places) : "",
     "Covoiturage": label(CARPOOL, group.carpool),
     "Places covoit.": number(group.carpoolSeats),
     "Ville covoit.": text(group.carpoolCity),
@@ -140,10 +144,10 @@ function writeAnswer(sheet, cols, row, person, group, date) {
   Object.entries(values).forEach(([header, value]) => sheet.getRange(row, cols[header]).setValue(value));
 }
 
-function addToSort(ranked, person, group, date) {
+function addToSort(ranked, person, group, date, isRespondent) {
   const sheet = sheetByName(TO_SORT_SHEET);
   const row = sheet.getLastRow() + 1;
-  const stored = JSON.stringify({ person, group, date: date.toISOString() });
+  const stored = JSON.stringify({ person, group, isRespondent, date: date.toISOString() });
   sheet.getRange(row, 1, 1, TO_SORT_HEADERS.length).setValues([[
     date, text(person.name), text(group.name), label(ATTENDANCE, person.attending), "", false, "", stored,
   ]]);
@@ -152,6 +156,20 @@ function addToSort(ranked, person, group, date) {
   sheet.getRange(row, TO_SORT_GUEST_COL).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(labels, true).setAllowInvalid(false).build());
   sheet.getRange(row, TO_SORT_VALIDATE_COL).insertCheckboxes();
+}
+
+// "Sent" value of the Invitation cell: ticked for a checkbox, otherwise the dropdown
+// option containing "envoy" (Envoyée, Envoyé...).
+function invitationSent(cell) {
+  const rule = cell.getDataValidation();
+  const type = rule && rule.getCriteriaType();
+  if (type === SpreadsheetApp.DataValidationCriteria.CHECKBOX) return true;
+  const options = type === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST ? rule.getCriteriaValues()[0]
+    : type === SpreadsheetApp.DataValidationCriteria.VALUE_IN_RANGE ? rule.getCriteriaValues()[0].getValues().flat()
+    : [];
+  const sent = options.find(option => /envoy/i.test(option));
+  if (sent) return sent;
+  throw new Error(`no "sent" value for the Invitation cell ${cell.getA1Notation()}`);
 }
 
 function label(map, code) {

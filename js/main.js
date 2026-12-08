@@ -99,7 +99,7 @@ function fieldValue(root, selector) {
 //   ],                                // age: only for children (respondent: "")
 //   childcare: "oui" | "non" | "",    // asked only when an attending companion has an age
 //   lodging: "tipi" | "autre" | "incertain" | "",
-//   places,                           // tipi places, "1" when only one person attends
+//   places,                           // tipi places for the whole household
 //   carpool: "besoin" | "propose" | "non" | "incertain" | "", carpoolSeats, carpoolCity,
 //   song, message
 // }
@@ -118,7 +118,6 @@ function collectRsvp(form) {
     });
   });
   const lodging = value("lodging");
-  const severalAttending = people.filter(p => p.attending === "oui").length > 1;
   return {
     lang: currentLang,
     website: value("website"),
@@ -127,7 +126,7 @@ function collectRsvp(form) {
     people,
     childcare: value("childcare"),
     lodging,
-    places: lodging === "tipi" && !severalAttending ? "1" : value("places"),
+    places: value("places"),
     carpool: value("carpool"),
     carpoolSeats: value("carpoolSeats"),
     carpoolCity: value("carpoolCity"),
@@ -165,7 +164,7 @@ function initRsvp() {
     const attending = collectRsvp(form).people.filter(p => p.attending === "oui");
     form.querySelector(".if-group").hidden = attending.length === 0;
     form.querySelector(".if-children").hidden = !attending.some(p => p.age);
-    form.querySelector(".if-several").hidden = attending.length < 2 || fieldValue(form, "[name=lodging]") !== "tipi";
+    form.querySelector(".if-tipi").hidden = fieldValue(form, "[name=lodging]") !== "tipi";
     form.elements.places.max = attending.length;
   };
   form.addEventListener("change", updateVisibility);

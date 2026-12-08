@@ -50,7 +50,7 @@ Hors périmètre (décidé) : retour après la soirée, « Notre histoire », pr
 | Garde d'enfants | | Seulement s'il y a des enfants. On demande qui serait intéressé ; si assez de demandes, une garde sera mise en place (une participation sera peut-être demandée). Remplace la nounou à 20 € annoncée aujourd'hui. |
 | Régime alimentaire | | **Par personne** (une réponse pour chaque accompagnant). |
 | Brunch | | **Par personne**. |
-| Place en tipi | | Par groupe. Sans choix de nuit (le vendredi se voit à part). S'il y a plus d'une personne, on demande le nombre de places voulues. |
+| Place en tipi | | Par groupe. Sans choix de nuit (le vendredi se voit à part). On demande le nombre de places voulues pour tout le foyer, noté sur la ligne de la personne qui répond seulement. |
 | Covoiturage | | Besoin d'une place, ou places à proposer, + ville de départ. |
 | Chanson | | |
 | Autre chose à nous dire ? | | Remplace « petit mot ». Exemple dans le champ : « Un besoin, une question, un petit mot ». |
@@ -77,6 +77,7 @@ Correspondance avec le RSVP (validée) :
 | RSVP | Colonne |
 |---|---|
 | Nom | B Prénom + C Nom (pour retrouver la ligne, jamais réécrits) |
+| Réponse reçue | J Invitation passe à « envoyée » (case cochée, ou option de la liste déroulante contenant « envoy ») |
 | Présence | K Réponse (liste déroulante : Présent / Absent / Peut-être, « incertain » donne Peut-être). N Sera présent(e) n'est pas touchée. |
 | Régime alimentaire | O Régime spécial |
 | Téléphone, âge (enfants), brunch, place en tipi (+ nombre), covoiturage, garde d'enfants, chanson, message (« Autre chose à nous dire ? ») | Nouvelles colonnes, insérées entre P Remarques et Q Remerciements envoyés ?, sous un nouveau bloc d'en-tête « RSVP » |
