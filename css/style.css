@@ -326,9 +326,9 @@ a { color: var(--accent); }
 .faq details p { color: var(--muted); }
 .palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; list-style: none; padding: 0; margin: 0 auto; }
 @media (max-width: 600px) { .palette { max-width: 228px; } } /* 3 + 3 rows on phones */
-.dress-refs { display: flex; gap: 8px; margin-top: 2em; padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
-.dress-refs img { flex: none; height: 260px; width: auto; border-radius: 8px; scroll-snap-align: start; }
-@media (max-width: 600px) { .dress-refs img { height: 200px; } }
+.photo-strip { display: flex; gap: 8px; margin-top: 2em; padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.photo-strip img { flex: none; height: 260px; width: auto; border-radius: 8px; scroll-snap-align: start; }
+@media (max-width: 600px) { .photo-strip img { height: 200px; } }
 .palette li {
   width: 64px; height: 64px; border-radius: 50%; background: var(--swatch);
   border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0, 0, 0, .12);

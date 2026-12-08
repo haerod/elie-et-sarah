@@ -43,6 +43,11 @@ window.TRANSLATIONS = {
     "lieu.train": "<strong>En train :</strong> gare de Béziers, puis taxi ou covoiturage.",
     "lieu.plane": "<strong>En avion :</strong> aéroport de Béziers Cap d'Agde ou de Montpellier.",
     "lieu.maps": "Itinéraire Google Maps",
+    "lieu.photos": "Photos du domaine (faire défiler)",
+    "lieu.photoCourtyard": "La cour du domaine",
+    "lieu.photoVines": "Les vignes autour du domaine",
+    "lieu.photoHall": "La salle de réception",
+    "lieu.photoBar": "L'espace bar couvert",
 
     "heb.title": "Où dormir",
     "heb.tipi.title": "Les tipis du domaine",
@@ -197,6 +202,11 @@ window.TRANSLATIONS = {
     "lieu.train": "<strong>By train:</strong> Béziers station, then taxi or carpool.",
     "lieu.plane": "<strong>By plane:</strong> Béziers Cap d'Agde or Montpellier airport.",
     "lieu.maps": "Directions on Google Maps",
+    "lieu.photos": "Photos of the venue (scroll)",
+    "lieu.photoCourtyard": "The estate courtyard",
+    "lieu.photoVines": "The vineyards around the estate",
+    "lieu.photoHall": "The reception hall",
+    "lieu.photoBar": "The covered bar area",
 
     "heb.title": "Where to stay",
     "heb.tipi.title": "Tipis on site",
