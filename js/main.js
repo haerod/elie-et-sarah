@@ -186,29 +186,56 @@ function initRsvp() {
     status.dataset.kind = kind;
   };
 
+  // Shows the error, outlines the faulty field (an input or a fieldset of radios) and brings it into view.
+  const fail = (key, field) => {
+    setStatus(key, "error");
+    field.classList.add("invalid");
+    field.scrollIntoView({ behavior: "smooth", block: "center" });
+    (field.matches("input") ? field : field.querySelector("input")).focus({ preventScroll: true });
+  };
+  const clearInvalid = () => form.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
+  form.addEventListener("change", clearInvalid);
+  form.addEventListener("input", clearInvalid);
+
+  // After a successful reply the form gives way to a thank-you box, which can bring it back.
+  const done = document.getElementById("rsvp-done");
+  done.querySelector("button").addEventListener("click", () => {
+    done.hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ behavior: "smooth" });
+  });
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
+    clearInvalid();
 
     const data = collectRsvp(form);
     const attendingCount = data.people.filter(p => p.attending === "oui").length;
+    const rows = [...guestList.querySelectorAll(".guest-row")];
     if (!data.name || !data.phone || !data.people[0].attending) {
-      setStatus("rsvp.invalid", "error");
+      const field = !data.name ? form.elements.name
+        : !data.phone ? form.elements.phone
+        : form.elements.attending[0].closest("fieldset");
+      fail("rsvp.invalid", field);
       return;
     }
-    if (data.people.some(p => !p.attending)) {
-      setStatus("rsvp.invalidGuests", "error");
+    const rowWithoutAnswer = rows.find(row => fieldValue(row, ".g-name") && !fieldValue(row, ".g-attending"));
+    if (rowWithoutAnswer) {
+      fail("rsvp.invalidGuests", rowWithoutAnswer.querySelector(".g-attending").closest("fieldset"));
       return;
     }
-    if (data.people.some(p => p.age && !isIntBetween(p.age, 0, 17))) {
-      setStatus("rsvp.invalidAge", "error");
+    const badAge = rows.map(row => row.querySelector(".g-age"))
+      .find(input => fieldValue(input.closest(".guest-row"), ".g-name") && input.value.trim() && !isIntBetween(input.value.trim(), 0, 17));
+    if (badAge) {
+      fail("rsvp.invalidAge", badAge);
       return;
     }
     if (data.lodging === "tipi" && !isIntBetween(data.places, 1, attendingCount)) {
-      setStatus("rsvp.invalidPlaces", "error");
+      fail("rsvp.invalidPlaces", form.elements.places);
       return;
     }
     if (data.carpool === "propose" && !isIntBetween(data.carpoolSeats, 1, 8)) {
-      setStatus("rsvp.invalidSeats", "error");
+      fail("rsvp.invalidSeats", form.elements.carpoolSeats);
       return;
     }
     if (!RSVP_ENDPOINT) {
@@ -230,7 +257,10 @@ function initRsvp() {
       form.reset();
       resetGuests();
       updateVisibility();
-      setStatus("rsvp.success", "success");
+      status.textContent = "";
+      form.hidden = true;
+      done.hidden = false;
+      done.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
       console.error("RSVP submission failed:", err);
       setStatus("rsvp.error", "error");
@@ -240,10 +270,32 @@ function initRsvp() {
   });
 }
 
+// ---------- Sticky RSVP button ----------
+
+// Hidden while the RSVP section is on screen, where it would sit next to the submit button.
+function initStickyButton() {
+  const button = document.querySelector(".btn-sticky");
+  new IntersectionObserver(([entry]) => button.classList.toggle("is-hidden", entry.isIntersecting))
+    .observe(document.getElementById("rsvp"));
+}
+
+// ---------- IBAN copy ----------
+
+function initIbanCopy() {
+  const button = document.querySelector(".copy-iban");
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(document.querySelector(".iban-value").textContent.replace(/\s/g, ""));
+    button.textContent = t("gifts.copied");
+    setTimeout(() => { button.textContent = t("gifts.copy"); }, 2000);
+  });
+}
+
 // ---------- Boot ----------
 
 initLangSwitch();
 initMenu();
 initRsvp();
+initStickyButton();
+initIbanCopy();
 applyLang(detectLang());
 setInterval(updateCountdown, 30000);

@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elie & Sarah · 16.10.2027</title>
   <meta name="description" content="Notre mariage au Domaine de la Grande Canague, le 16 octobre 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haerod.github.io/elie-et-sarah/">
+  <meta property="og:title" content="Elie & Sarah · 16.10.2027">
+  <meta property="og:description" content="Notre mariage au Domaine de la Grande Canague, le 16 octobre 2027. Infos pratiques et réponse à l'invitation.">
+  <meta property="og:image" content="https://haerod.github.io/elie-et-sarah/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Allura&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,24 +22,24 @@
 
 <header class="topbar">
   <a class="brand" href="#accueil">E <span>&amp;</span> S</a>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
-    <span></span><span></span><span></span>
-  </button>
   <nav id="nav" class="nav">
     <a href="#programme" data-i18n="nav.programme"></a>
-    <a href="#photos" data-i18n="nav.photos"></a>
     <a href="#lieu" data-i18n="nav.lieu"></a>
     <a href="#hebergement" data-i18n="nav.hebergement"></a>
     <a href="#dresscode" data-i18n="nav.dress"></a>
     <a href="#cadeaux" data-i18n="nav.gifts"></a>
     <a href="#faq" data-i18n="nav.faq"></a>
     <a href="#rsvp" data-i18n="nav.rsvp"></a>
+    <a href="#photos" data-i18n="nav.photos"></a>
     <a href="#contact" data-i18n="nav.contact"></a>
-    <div class="lang-switch">
-      <button type="button" data-lang="fr">FR</button>
-      <button type="button" data-lang="en">EN</button>
-    </div>
   </nav>
+  <div class="lang-switch">
+    <button type="button" data-lang="fr">FR</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
 <main>
@@ -44,7 +52,7 @@
       <h1 class="hero-names"><span>Sarah</span> <span class="amp">&amp;</span> <span>Elie</span></h1>
     </div>
     <p class="hero-date" data-i18n="hero.date"></p>
-    <p class="hero-place">Domaine de la Grande Canague · Montady (34310)</p>
+    <p class="hero-place">Domaine de la Grande Canague&nbsp;· Montady&nbsp;(34310)</p>
 
     <div class="countdown" aria-live="polite">
       <div><span id="cd-days">0</span><small data-i18n="cd.days"></small></div>
@@ -72,19 +80,8 @@
     </div>
   </section>
 
-  <!-- PHOTOS -->
-  <section id="photos" class="section section-alt">
-    <h2 data-i18n="photos.title"></h2>
-    <p class="lead" data-i18n="photos.text"></p>
-    <div class="photos-share">
-      <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy" data-i18n="photos.cta"></a>
-      <img class="qr" src="assets/qr-photos.svg" data-i18n-alt="photos.qrAlt" width="220" height="220" loading="lazy">
-      <p class="hint" data-i18n="photos.qr"></p>
-    </div>
-  </section>
-
   <!-- LIEU -->
-  <section id="lieu" class="section">
+  <section id="lieu" class="section section-alt">
     <h2 data-i18n="lieu.title"></h2>
     <div class="split">
       <div>
@@ -116,7 +113,7 @@
   </section>
 
   <!-- HEBERGEMENT -->
-  <section id="hebergement" class="section section-alt">
+  <section id="hebergement" class="section">
     <h2 data-i18n="heb.title"></h2>
     <div class="cards">
       <article class="card">
@@ -169,7 +166,7 @@
   </section>
 
   <!-- DRESS CODE -->
-  <section id="dresscode" class="section">
+  <section id="dresscode" class="section section-alt">
     <h2 data-i18n="dress.title"></h2>
     <p class="lead" data-i18n-html="dress.text"></p>
     <ul class="palette" data-i18n-aria="dress.palette">
@@ -195,19 +192,19 @@
   </section>
 
   <!-- CADEAUX -->
-  <section id="cadeaux" class="section section-alt">
+  <section id="cadeaux" class="section">
     <h2 data-i18n="gifts.title"></h2>
     <p class="lead" data-i18n="gifts.text"></p>
     <dl class="card bank">
       <dt data-i18n="gifts.holder"></dt>
       <dd>Elie Buglione</dd>
       <dt data-i18n="gifts.iban"></dt>
-      <dd class="iban">FR76 1759 8000 0100 0189 0313 615</dd>
+      <dd class="iban"><span class="iban-value">FR76 1759 8000 0100 0189 0313 615</span> <button type="button" class="copy-iban btn btn-small btn-ghost" data-i18n="gifts.copy"></button></dd>
     </dl>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="section">
+  <section id="faq" class="section section-alt">
     <h2 data-i18n="faq.title"></h2>
     <div class="faq">
       <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
@@ -220,7 +217,7 @@
   </section>
 
   <!-- RSVP -->
-  <section id="rsvp" class="section section-alt">
+  <section id="rsvp" class="section">
     <h2 data-i18n="rsvp.title"></h2>
     <p class="lead" data-i18n="rsvp.intro"></p>
 
@@ -292,7 +289,7 @@
               <legend data-i18n="rsvp.guests.brunch"></legend>
               <label><input type="radio" class="g-brunch" data-name="brunch" value="oui"> <span data-i18n="rsvp.yes.short"></span></label>
               <label><input type="radio" class="g-brunch" data-name="brunch" value="non"> <span data-i18n="rsvp.no.short"></span></label>
-              <label><input type="radio" class="g-brunch" data-name="brunch" value="incertain"> <span data-i18n="rsvp.maybe"></span></label>
+              <label><input type="radio" class="g-brunch" data-name="brunch" value="incertain"> <span data-i18n="rsvp.maybe.short"></span></label>
             </fieldset>
           </div>
         </div>
@@ -353,6 +350,19 @@
       <button class="btn" type="submit" data-i18n="rsvp.submit"></button>
       <p class="form-status" role="status"></p>
     </form>
+    <div id="rsvp-done" class="form rsvp-done" role="status" hidden>
+      <p data-i18n="rsvp.success"></p>
+      <button type="button" class="btn btn-small btn-ghost" data-i18n="rsvp.again"></button>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="photos" class="section section-alt">
+    <h2 data-i18n="photos.title"></h2>
+    <p class="lead" data-i18n="photos.text"></p>
+    <div class="photos-share">
+      <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1oC2ZwKBKQV-yctFx9Y4jLmZosJ5S5ZLy" data-i18n="photos.cta"></a>
+    </div>
   </section>
 
   <!-- CONTACT -->

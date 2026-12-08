@@ -83,7 +83,7 @@ a { color: var(--accent); }
 
 .topbar {
   position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; gap: 22px;
   padding: 10px var(--gutter);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(8px);
@@ -92,6 +92,7 @@ a { color: var(--accent); }
 .brand {
   font-family: var(--font-title); font-size: 1.5rem; font-weight: 600;
   color: var(--text); text-decoration: none; letter-spacing: .05em;
+  margin-right: auto;
 }
 .brand span { color: var(--accent); font-style: italic; }
 
@@ -103,7 +104,7 @@ a { color: var(--accent); }
 .nav a:hover { color: var(--accent); }
 /* Tighter menu just above the burger breakpoint, so all links stay on one line */
 @media (max-width: 1000px) {
-  .nav { gap: 10px; }
+  .topbar, .nav { gap: 10px; }
   .nav a { font-size: .88rem; white-space: nowrap; }
 }
 
@@ -130,7 +131,6 @@ a { color: var(--accent); }
   }
   .nav.open { display: flex; }
   .nav a { padding: 10px 0; font-size: 1.05rem; }
-  .lang-switch { margin-top: 8px; }
 }
 
 /* ---------- Hero ---------- */
@@ -199,11 +199,13 @@ a { color: var(--accent); }
 .btn-row-center { justify-content: center; margin-top: 28px; }
 /* Always visible at the bottom of the screen, under the top bar's mobile menu */
 .btn-sticky {
+  transition: opacity .25s;
   position: fixed; z-index: 9; left: 0; right: 0;
   bottom: calc(16px + env(safe-area-inset-bottom));
   width: fit-content; max-width: calc(100vw - 2 * var(--gutter)); margin: 0 auto;
   text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
 }
+.btn-sticky.is-hidden { opacity: 0; pointer-events: none; }
 
 /* ---------- Sections ---------- */
 
@@ -245,12 +247,12 @@ a { color: var(--accent); }
 .bank { max-width: 460px !important; margin-top: -1em; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .bank dt { font-weight: 700; color: var(--muted); font-size: .9rem; align-self: center; }
 .bank dd { margin: 0; overflow-wrap: anywhere; }
-.bank .iban { font-family: ui-monospace, Consolas, monospace; font-size: .95rem; }
+.bank .iban { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.bank .iban-value { font-family: ui-monospace, Consolas, monospace; font-size: .95rem; }
+.bank .copy-iban { padding: 4px 14px; font-size: .8rem; }
 @media (max-width: 520px) { .bank { grid-template-columns: 1fr; } .bank dd + dt { margin-top: 8px; } }
 
 .photos-share { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-.photos-share .qr { width: 200px; height: 200px; padding: 0; border-radius: 10px; box-shadow: var(--shadow); }
-.photos-share .hint { color: var(--muted); font-size: .92rem; max-width: 420px; margin: 0; }
 
 /* ---------- Form ---------- */
 
@@ -272,7 +274,12 @@ a { color: var(--accent); }
 .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .if-attending, .sub { display: flex; flex-direction: column; gap: 18px; }
 .sub { padding-left: 16px; border-left: 3px solid var(--border); }
-.form [hidden] { display: none !important; }
+.form [hidden], .form[hidden] { display: none !important; }
+.form input.invalid { border-color: var(--wine); box-shadow: 0 0 0 1px var(--wine); }
+.form fieldset.invalid { outline: 2px solid var(--wine); outline-offset: 6px; border-radius: 8px; }
+.rsvp-done { align-items: center; text-align: center; }
+.rsvp-done p { margin: 0; font-family: var(--font-title); font-size: 1.5rem; color: var(--olive); }
+.form.rsvp-done .btn { align-self: center; }
 .form .hint { margin: -2px 0 0; font-size: .9rem; color: var(--muted); }
 .guests { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .guests .btn { align-self: flex-start; }

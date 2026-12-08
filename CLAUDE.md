@@ -17,11 +17,11 @@ Site de mariage informatif + RSVP, compatible PC et mobile, bilingue FR/EN, publ
 ## Choix techniques
 
 - Statique, HTML/CSS/JS pur, sans build ni framework.
-- `index.html` : toutes les sections (accueil + compte à rebours, programme, lieu + carte, hébergement, RSVP, liste de mariage, FAQ, contact).
+- `index.html` : toutes les sections, dans l'ordre du menu : accueil + compte à rebours, programme, lieu + carte et photos, hébergement, tenue, cadeaux (RIB avec bouton « Copier »), FAQ, RSVP, partage des photos, contact. Balises `og:` pour l'aperçu du lien (WhatsApp, SMS) avec `assets/og-image.jpg` (1200×630), en URL absolue `https://haerod.github.io/elie-et-sarah/` : à corriger si l'URL publique diffère.
 - `js/i18n.js` : tous les textes dans `window.TRANSLATIONS.fr` / `.en`. Le HTML les référence avec `data-i18n`, `data-i18n-html`, `data-i18n-placeholder` et `data-i18n-aria`. Une clé manquante lève une erreur (fail fast, voulu).
-- `js/main.js` : choix de la langue (localStorage puis langue du navigateur), menu mobile, compte à rebours vers `2027-10-16T14:00:00+02:00`, envoi du RSVP.
+- `js/main.js` : choix de la langue (localStorage puis langue du navigateur), menu mobile, compte à rebours vers `2027-10-16T14:00:00+02:00`, envoi du RSVP (en cas d'erreur, l'écran va au champ fautif, encadré ; après l'envoi, un encadré de remerciement remplace le formulaire), bouton RSVP fixe masqué quand la section RSVP est à l'écran, copie de l'IBAN.
 - RSVP : `fetch` POST en `text/plain` (pour éviter le preflight CORS) vers un Web App Google Apps Script (`apps-script/Code.gs`), qui remplit les lignes du Google Sheet des invités (correspondance approchée sur le nom, onglets « À trier » et « Historique »). Un champ honeypot `website` filtre les bots. `RSVP_ENDPOINT` est renseigné dans `main.js`. Détails dans le README et dans DEFINITION_OF_DONE.md.
-- `css/style.css` : variables de couleur sur `:root`, mode sombre via `prefers-color-scheme` et `[data-theme]`. Palette : crème #fbf5ec, terracotta #b5552b, moutarde #c9922e, bordeaux #7a2e2a, olive #5e6b3f. Polices Google Fonts : Parisienne (prénoms), Cormorant Garamond (titres), Nunito Sans (texte). Menu burger sous 820px.
+- `css/style.css` : variables de couleur sur `:root`, mode sombre via `prefers-color-scheme` et `[data-theme]`. Palette : crème #fbf5ec, terracotta #b5552b, moutarde #c9922e, bordeaux #7a2e2a, olive #5e6b3f. Polices Google Fonts : Allura (prénoms), Cormorant Garamond (titres), Nunito Sans (texte). Menu burger sous 820px, avec le choix FR/EN toujours visible dans la barre du haut.
 - Illustrations aquarelle achetées dans `assets/` (couronne du hero, brin, citrouilles).
 
 ## Conventions
@@ -39,5 +39,6 @@ Site de mariage informatif + RSVP, compatible PC et mobile, bilingue FR/EN, publ
 ## Reste à faire
 
 1. Mise en ligne : le dépôt `origin` existe. Pousser `main`, puis activer **Settings > Pages > Deploy from a branch > main / (root)** et vérifier l'URL publique.
-2. Numéros des témoins dans la section Contact, à ajouter par Elie le moment venu.
-3. Validation finale des textes par les mariés.
+2. Contacts des témoins dans la section Contact, à ajouter une fois que les mariés en auront discuté avec eux.
+3. FAQ « Comment rentrer après la soirée si je ne dors pas sur place ? » : à ajouter quand les mariés auront réglé la question de leur côté (taxis, navette, covoiturage…).
+4. Validation finale des textes par les mariés.
