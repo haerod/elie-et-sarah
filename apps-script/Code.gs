@@ -40,8 +40,9 @@ const TO_SORT_DATA_COL = 8;
 // Form codes -> sheet labels. An unknown code throws.
 const ATTENDANCE = { oui: "Présent", non: "Absent", incertain: "Peut-être" };
 const YES_NO = { oui: "Oui", non: "Non", "": "" };
-const LODGING = { tipi: "Oui", autre: "Non", "": "" };
-const CARPOOL = { besoin: "Cherche une place", propose: "Propose des places", non: "Non", "": "" };
+const BRUNCH = { oui: "Oui", non: "Non", incertain: "Ne sait pas", "": "" };
+const LODGING = { tipi: "Oui", autre: "Non", incertain: "Ne sait pas", "": "" };
+const CARPOOL = { besoin: "Cherche une place", propose: "Propose des places", non: "Non", incertain: "Ne sait pas", "": "" };
 
 // A name is matched when it is exact, or when its similarity (0..1) reaches MIN_SCORE
 // and beats the next guest by at least MIN_MARGIN (see isConfident).
@@ -126,7 +127,7 @@ function writeAnswer(sheet, cols, row, person, group, date) {
     "Répondu par": text(group.name),
     "Téléphone": text(group.phone),
     "Âge": number(person.age),
-    "Brunch": label(YES_NO, person.brunch),
+    "Brunch": label(BRUNCH, person.brunch),
     "Tipi": label(LODGING, group.lodging),
     "Places tipi": group.lodging === "tipi" ? number(group.places) : "",
     "Covoiturage": label(CARPOOL, group.carpool),

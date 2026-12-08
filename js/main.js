@@ -92,12 +92,12 @@ function fieldValue(root, selector) {
 //   lang: "fr" | "en", website (honeypot, empty for humans),
 //   name, phone,                      // respondent
 //   people: [                         // respondent first, then each named companion
-//     { name, age, attending: "oui" | "non" | "incertain", diet, brunch: "oui" | "non" | "" }
+//     { name, age, attending: "oui" | "non" | "incertain", diet, brunch: "oui" | "non" | "incertain" | "" }
 //   ],                                // age: only for children (respondent: "")
 //   childcare: "oui" | "non" | "",    // asked only when an attending companion has an age
-//   lodging: "tipi" | "autre" | "",
+//   lodging: "tipi" | "autre" | "incertain" | "",
 //   places,                           // tipi places, "1" when only one person attends
-//   carpool: "besoin" | "propose" | "non" | "", carpoolSeats, carpoolCity,
+//   carpool: "besoin" | "propose" | "non" | "incertain" | "", carpoolSeats, carpoolCity,
 //   song, message
 // }
 function collectRsvp(form) {
