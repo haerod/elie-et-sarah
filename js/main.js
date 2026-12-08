@@ -2,6 +2,9 @@
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxMuQegyEOc_BEOARyRoL6D2eQtQ63sZDuyih5BnPMmQSEjk1E4eu_FKw0a_k-slDCx/exec";
 
 const WEDDING_DATE = new Date("2027-10-16T14:00:00+02:00");
+// From these dates (Paris time) the sticky button leads to the photos, then the RSVP form is hidden.
+const PHOTOS_FROM = new Date("2027-10-13T00:00:00+02:00");
+const RSVP_CLOSED_FROM = new Date("2027-10-18T00:00:00+02:00");
 const SUPPORTED_LANGS = ["fr", "en"];
 const LANG_STORAGE_KEY = "lang";
 
@@ -137,6 +140,10 @@ const isIntBetween = (value, min, max) => /^\d+$/.test(value) && Number(value) >
 
 function initRsvp() {
   const form = document.getElementById("rsvp-form");
+  if (Date.now() >= RSVP_CLOSED_FROM) {
+    form.hidden = true;
+    return;
+  }
   const status = form.querySelector(".form-status");
   const submit = form.querySelector("button[type=submit]");
   const guestList = form.querySelector(".guest-list");
@@ -270,13 +277,18 @@ function initRsvp() {
   });
 }
 
-// ---------- Sticky RSVP button ----------
+// ---------- Sticky button ----------
 
-// Hidden while the RSVP section is on screen, where it would sit next to the submit button.
+// Leads to the RSVP until PHOTOS_FROM, then to the shared photo folder.
+// Hidden while its section is on screen, where it would sit next to the same button.
 function initStickyButton() {
-  const button = document.querySelector(".btn-sticky");
+  const photos = Date.now() >= PHOTOS_FROM;
+  const [rsvpButton, photosButton] = document.querySelectorAll(".btn-sticky");
+  const button = photos ? photosButton : rsvpButton;
+  rsvpButton.hidden = photos;
+  photosButton.hidden = !photos;
   new IntersectionObserver(([entry]) => button.classList.toggle("is-hidden", entry.isIntersecting))
-    .observe(document.getElementById("rsvp"));
+    .observe(document.getElementById(photos ? "photos" : "rsvp"));
 }
 
 // ---------- Reveal IBAN and phone numbers ----------

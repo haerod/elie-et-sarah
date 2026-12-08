@@ -98,10 +98,13 @@ class Site:
         self.choose("attending", attending)
 
 
-def open_site(browser, base_url, lang="fr", **context_args):
+def open_site(browser, base_url, lang="fr", now=None, **context_args):
+    """now: ISO date the page sees as the current time (default: the real one)."""
     context = browser.new_context(**context_args)
     context.add_init_script(f"localStorage.setItem('lang', '{lang}')")
     page = context.new_page()
+    if now:
+        page.clock.set_fixed_time(now)
     site = Site(page)
     page.goto(base_url)
     page.locator("#rsvp").scroll_into_view_if_needed()
@@ -260,11 +263,38 @@ def test_honeypot_is_off_screen(site):
 
 
 def test_sticky_button_hides_on_the_rsvp_section(site):
-    sticky = site.page.locator(".btn-sticky")
+    sticky = site.page.locator(".btn-sticky").first
     site.page.evaluate("window.scrollTo(0, 0)")
     expect(sticky).not_to_have_class(re.compile("is-hidden"))
     site.page.locator("#rsvp-form button[type=submit]").scroll_into_view_if_needed()
     expect(sticky).to_have_class(re.compile("is-hidden"))
+
+
+@pytest.mark.parametrize("now, photos, form_shown", [
+    ("2027-10-12T23:59:00+02:00", False, True),
+    ("2027-10-13T00:00:00+02:00", True, True),
+    ("2027-10-17T23:59:00+02:00", True, True),
+    ("2027-10-18T00:00:00+02:00", True, False),
+])
+def test_dates_switch_the_sticky_button_and_the_form(browser, base_url, now, photos, form_shown):
+    site = open_site(browser, base_url, now=now)
+    try:
+        page = site.page
+        page.evaluate("window.scrollTo(0, 0)")
+        rsvp_button, photos_button = page.locator(".btn-sticky").all()
+        shown, hidden = (photos_button, rsvp_button) if photos else (rsvp_button, photos_button)
+        expect(shown).to_be_visible()
+        expect(hidden).to_be_hidden()
+        expect(site.form).to_be_visible() if form_shown else expect(site.form).to_be_hidden()
+        expect(page.locator("#photos")).to_be_visible()
+        if photos:
+            expect(photos_button).to_have_attribute("href", re.compile("drive.google.com"))
+            expect(photos_button).to_have_text(site.tr("photos.title"))
+            page.locator("#photos .btn").scroll_into_view_if_needed()
+            expect(photos_button).to_have_class(re.compile("is-hidden"))
+        assert site.errors == []
+    finally:
+        site.page.context.close()
 
 
 # ---------- Sending ----------
