@@ -83,26 +83,18 @@
   <!-- LIEU -->
   <section id="lieu" class="section section-alt">
     <h2 data-i18n="lieu.title"></h2>
-    <div class="split">
-      <div>
-        <h3>Domaine de la Grande Canague</h3>
-        <p data-i18n="lieu.address"></p>
-        <p data-i18n="lieu.text"></p>
-        <ul class="plain">
-          <li data-i18n-html="lieu.car"></li>
-          <li data-i18n-html="lieu.pmr"></li>
-          <li data-i18n-html="lieu.train"></li>
-          <li data-i18n-html="lieu.plane"></li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn-small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Domaine+de+la+Grande+Canague+Montady" data-i18n="lieu.maps"></a>
-          <a class="btn btn-small btn-ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Domaine%20de%20la%20Grande%20Canague%20Montady" >Waze</a>
-        </div>
-      </div>
-      <div class="map">
-        <iframe title="Carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Domaine+de+la+Grande+Canague+Montady&output=embed"></iframe>
-      </div>
+    <h3>Domaine de la Grande Canague</h3>
+    <p data-i18n="lieu.address"></p>
+    <p data-i18n="lieu.text"></p>
+    <ul class="plain">
+      <li data-i18n-html="lieu.car"></li>
+      <li data-i18n-html="lieu.pmr"></li>
+      <li data-i18n-html="lieu.train"></li>
+      <li data-i18n-html="lieu.plane"></li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Domaine+de+la+Grande+Canague+Montady" data-i18n="lieu.maps"></a>
+      <a class="btn btn-small btn-ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Domaine%20de%20la%20Grande%20Canague%20Montady" >Waze</a>
     </div>
     <div class="photo-strip" tabindex="0" role="region" data-i18n-aria="lieu.photos">
       <img src="assets/lieu/cour.jpg" data-i18n-alt="lieu.photoCourtyard" width="1000" height="749" loading="lazy">
@@ -125,7 +117,6 @@
         <p data-i18n="heb.tipi.text"></p>
         <p data-i18n="heb.tipi.amenities"></p>
         <p data-i18n="heb.tipi.terms"></p>
-        <a class="btn btn-small" href="#rsvp" data-i18n="heb.tipi.cta"></a>
       </article>
       <article class="card">
         <h3 data-i18n="heb.other.title"></h3>
@@ -194,7 +185,7 @@
   <!-- CADEAUX -->
   <section id="cadeaux" class="section">
     <h2 data-i18n="gifts.title"></h2>
-    <p class="lead" data-i18n="gifts.text"></p>
+    <p class="lead" data-i18n-html="gifts.text"></p>
     <dl class="card bank">
       <dt data-i18n="gifts.holder"></dt>
       <dd>Elie Buglione</dd>
